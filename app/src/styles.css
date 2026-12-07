@@ -50,6 +50,7 @@ code { background: var(--sky-100); padding: 1px 6px; border-radius: 4px; }
   background: var(--sky-500); color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .5px;
 }
 .brand-name { font-weight: 700; font-size: 18px; color: var(--navy-900); }
+.brand-sub { font-size: 13px; color: var(--muted, #64748b); }
 .header-nav { display: flex; align-items: center; gap: 16px; }
 .who small { color: var(--muted); }
 
