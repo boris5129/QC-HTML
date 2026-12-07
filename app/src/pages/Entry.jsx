@@ -3,6 +3,7 @@ import { useAuth } from '../auth/AuthContext.jsx';
 import { useData } from '../data/DataContext.jsx';
 import { ANALYTES, levelNo, lotStatus } from '../data/catalog.js';
 import { editableRange, today } from '../data/dates.js';
+import BulkImport from '../components/BulkImport.jsx';
 
 const TYPO_SD = 5; // 오타 확인 기준: 목표 평균에서 ±5SD 초과
 
@@ -85,6 +86,22 @@ export default function Entry() {
   const hasFile = levels.some((lv) => lotById[lotSel[lv]]?.targets?.[ins?.modelGroup]);
   const rows = hasFile ? ANALYTES.filter((a) => levels.some((lv) => target(lv, a.code))) : ANALYTES;
   const editCount = Object.keys(existing).length;
+
+  // 엑셀·LIS에서 여러 칸을 복사해 입력칸에 붙여넣으면 그 칸부터 아래(·오른쪽)로 채움
+  function onGridPaste(e, rowIdx, lvIdx) {
+    const txt = e.clipboardData.getData('text');
+    if (!/[\t\n]/.test(txt.trim())) return;
+    e.preventDefault();
+    const lines = txt.replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n').map((l) => l.split('\t'));
+    const v = { ...values };
+    lines.forEach((cells, i) => {
+      const a = rows[rowIdx + i];
+      if (!a) return;
+      cells.forEach((c, j) => { const lv = levels[lvIdx + j]; if (lv) v[`${lv}|${a.code}`] = c.trim().replace(/,/g, ''); });
+    });
+    setValues(v);
+    setSaved(''); setError('');
+  }
 
   function collect() {
     const list = []; const bad = []; const typos = [];
@@ -169,6 +186,8 @@ export default function Entry() {
         <div className="card"><p>이 장비에 선택된 QC lot이 없습니다. <a href="#/instruments">장비 정보</a>에서 lot을 선택해 주세요.</p></div>
       ) : (
         <>
+          <BulkImport ins={ins} levels={levels} lotSel={lotSel} insLots={insLots} rows={rows} date={date} range={range} operatorId={operatorId}
+            hospital={hospital} entries={entries} targetFor={targetFor} saveEntries={saveEntries} />
           {editCount > 0 && <p className="info-line">이 날짜에 이미 입력된 값 {editCount}건을 불러왔습니다. 저장하면 수정됩니다.</p>}
           <div className="card table-card">
             <table className="table entry-table">
@@ -179,17 +198,17 @@ export default function Entry() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((a) => (
+                {rows.map((a, rowIdx) => (
                   <tr key={a.code}>
                     <td><strong>{a.label}</strong><div className="muted small">{a.nameKo}</div></td>
                     <td className="small">{a.unit}</td>
                     <td><input className="cell-input" value={reagent[a.code] || ''} onChange={(e) => setReagent({ ...reagent, [a.code]: e.target.value })} placeholder="예: R2509A" maxLength={30} /></td>
-                    {levels.map((lv) => {
+                    {levels.map((lv, lvIdx) => {
                       const t = target(lv, a.code);
                       const k = `${lv}|${a.code}`;
                       return [
                         <td key={`${k}t`} className="num small muted">{t ? <>{t.status === 'unverified' && <span className="badge badge-pending">미검증</span>} {fmtRange(t)}</> : '목표값 없음'}</td>,
-                        <td key={`${k}v`}><input className={`cell-input num${existing[k] ? ' edited' : ''}`} inputMode="decimal" value={values[k] || ''} onChange={(e) => setValues({ ...values, [k]: e.target.value })} /></td>,
+                        <td key={`${k}v`}><input className={`cell-input num${existing[k] ? ' edited' : ''}`} inputMode="decimal" value={values[k] || ''} onChange={(e) => setValues({ ...values, [k]: e.target.value })} onPaste={(e) => onGridPaste(e, rowIdx, lvIdx)} /></td>,
                       ];
                     })}
                   </tr>
