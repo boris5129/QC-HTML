@@ -10,6 +10,11 @@ export const MOCK_HOSPITALS = [
   { hospitalId: 'H004', name: '샘플중앙병원', sido: '경기', orgType: '병원', status: 'approved' },
   { hospitalId: 'H005', name: '샘플연합의원', sido: '대구', orgType: '의원', status: 'approved' },
   { hospitalId: 'H006', name: '샘플요양병원', sido: '경남', orgType: '병원', status: 'pending' },
+  // 아래는 로그인 계정 없이 비교 화면용 샘플 입력만 있는 가상 기관
+  { hospitalId: 'H007', name: '샘플밝은의원', sido: '부산', orgType: '의원', status: 'approved' },
+  { hospitalId: 'H008', name: '샘플미래병원', sido: '인천', orgType: '병원', status: 'approved' },
+  { hospitalId: 'H009', name: '샘플바른병원', sido: '광주', orgType: '병원', status: 'approved' },
+  { hospitalId: 'H010', name: '샘플온누리의원', sido: '대전', orgType: '의원', status: 'approved' },
 ];
 
 export const MOCK_ACCOUNTS = [

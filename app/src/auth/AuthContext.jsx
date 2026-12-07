@@ -5,7 +5,7 @@ import { MOCK_ACCOUNTS, MOCK_HOSPITALS, SAMPLE_PASSWORD } from './mockAccounts.j
 // - 병원·계정 목록: localStorage (가입 신청·승인 상태 유지)
 // - 로그인 세션: sessionStorage (브라우저 탭을 닫으면 로그아웃), 8시간 후 만료
 
-const STORE_KEY = 'qc.mock.directory.v1';
+const STORE_KEY = 'qc.mock.directory.v2';
 const SESSION_KEY = 'qc.mock.session.v1';
 const SESSION_HOURS = 8;
 

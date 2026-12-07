@@ -4,6 +4,9 @@ import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 import Home from './pages/Home.jsx';
 import AdminApprovals from './pages/AdminApprovals.jsx';
+import Entry from './pages/Entry.jsx';
+import MyInstruments from './pages/MyInstruments.jsx';
+import { DataProvider } from './data/DataContext.jsx';
 
 // 해시 라우팅: GitHub Pages와 로컬 파일(file://) 모두에서 새로고침해도 동작
 function useHashRoute() {
@@ -40,7 +43,11 @@ function Header() {
           {session.role === 'admin' ? (
             <a href="#/admin">가입 승인</a>
           ) : (
-            <span className="who">{hospital?.name} <small>({hospital?.sido} · {hospital?.orgType})</small></span>
+            <>
+              <a href="#/entry">QC 입력</a>
+              <a href="#/instruments">내 장비 · 입력자</a>
+              <span className="who">{hospital?.name} <small>({hospital?.sido} · {hospital?.orgType})</small></span>
+            </>
           )}
           <button type="button" className="btn btn-ghost" onClick={() => { logout(); go('/login'); }}>로그아웃</button>
         </nav>
@@ -59,12 +66,15 @@ function Router() {
   }
   if (route === '/admin' && session.role === 'admin') return <AdminApprovals />;
   if (session.role === 'admin') return <AdminApprovals />;
+  if (route === '/entry') return <Entry />;
+  if (route === '/instruments') return <MyInstruments />;
   return <Home />;
 }
 
 export default function App() {
   return (
     <AuthProvider>
+      <DataProvider>
       <SampleBanner />
       <Header />
       <main className="app-main">
@@ -73,6 +83,7 @@ export default function App() {
       <footer className="app-footer">
         외부정도관리를 대체하지 않는 내부정도관리 보조 도구입니다. 제조사·업체로부터 비용을 받지 않습니다.
       </footer>
+      </DataProvider>
     </AuthProvider>
   );
 }
