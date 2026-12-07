@@ -1,0 +1,29 @@
+# 비밀 정보 / 환경 변수
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+credentials*.json
+service-account*.json
+firebase-adminsdk*.json
+supabase/.temp/
+
+# 실제 병원 데이터 (샘플 데이터만 커밋)
+data/real/
+data/private/
+*_real.*
+*.xlsx
+*.xls
+*.csv
+!sample-data/**/*.csv
+uploads/
+
+# 개발 환경
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
