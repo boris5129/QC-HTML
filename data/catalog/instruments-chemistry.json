@@ -1,34 +1,368 @@
 {
  "version": 1,
  "category": "chemistry",
- "note": "modelGroup = 피어그룹 비교 단위(제조사 Value Sheet의 열). 목표값 출처가 없는 장비는 targetSource=null(자료 없음)",
+ "note": "modelGroup = 피어그룹 비교 단위(제조사 Value Sheet의 열). 목표값 출처가 없는 장비는 targetSource=null(자료 없음). 2016년 이후 판매·사용 중인 생화학 모델 기준",
  "manufacturers": [
-  {"id": "mindray", "name": "Mindray", "models": [
-   {"model": "BS-120", "modelGroup": "BS-120"},
-   {"model": "BS-200", "modelGroup": "BS-200/330"}, {"model": "BS-330", "modelGroup": "BS-200/330"},
-   {"model": "BS-200E", "modelGroup": "BS-200E"},
-   {"model": "BS-240", "modelGroup": "BS-240"}, {"model": "BS-240pro", "modelGroup": "BS-240pro"},
-   {"model": "BS-300", "modelGroup": "BS-300"},
-   {"model": "BS-380", "modelGroup": "BS-380/390"}, {"model": "BS-390", "modelGroup": "BS-380/390"},
-   {"model": "BS-400", "modelGroup": "BS-400"}, {"model": "BS-430", "modelGroup": "BS-430"},
-   {"model": "BS-480", "modelGroup": "BS-480/490"}, {"model": "BS-490", "modelGroup": "BS-480/490"},
-   {"model": "BS-600M", "modelGroup": "BS-600M"}, {"model": "BS-620M", "modelGroup": "BS-620M"},
-   {"model": "BS-800", "modelGroup": "BS-800/800M"}, {"model": "BS-800M", "modelGroup": "BS-800/800M"},
-   {"model": "BS-1000M", "modelGroup": "BS-1000M"}
-  ], "targetSource": "ClinChem Multi Control Value Sheet (사용자 제공)"},
-  {"id": "roche", "name": "Roche", "models": [
-   {"model": "cobas c 303", "modelGroup": "cobas c 303"}, {"model": "cobas c 311", "modelGroup": "cobas c 311"},
-   {"model": "cobas c 501", "modelGroup": "cobas c 501"}, {"model": "cobas c 503", "modelGroup": "cobas c 503"},
-   {"model": "cobas c 702", "modelGroup": "cobas c 702"}], "targetSource": null},
-  {"id": "beckman", "name": "Beckman Coulter", "models": [
-   {"model": "AU480", "modelGroup": "AU480"}, {"model": "AU680", "modelGroup": "AU680"},
-   {"model": "AU5800", "modelGroup": "AU5800"}, {"model": "DxC 700 AU", "modelGroup": "DxC 700 AU"}], "targetSource": null},
-  {"id": "siemens", "name": "Siemens Healthineers", "models": [
-   {"model": "Atellica CH 930", "modelGroup": "Atellica CH 930"}, {"model": "Dimension EXL 200", "modelGroup": "Dimension EXL 200"}], "targetSource": null},
-  {"id": "abbott", "name": "Abbott", "models": [
-   {"model": "ARCHITECT c4000", "modelGroup": "ARCHITECT c4000"}, {"model": "ARCHITECT c8000", "modelGroup": "ARCHITECT c8000"},
-   {"model": "ARCHITECT c16000", "modelGroup": "ARCHITECT c16000"}, {"model": "Alinity c", "modelGroup": "Alinity c"}], "targetSource": null},
-  {"id": "hitachi", "name": "Hitachi", "models": [
-   {"model": "7180", "modelGroup": "7180"}, {"model": "LABOSPECT 008 α", "modelGroup": "LABOSPECT 008 α"}], "targetSource": null}
+  {
+   "id": "mindray",
+   "name": "Mindray",
+   "models": [
+    {
+     "model": "BS-120",
+     "modelGroup": "BS-120"
+    },
+    {
+     "model": "BS-200",
+     "modelGroup": "BS-200/330"
+    },
+    {
+     "model": "BS-330",
+     "modelGroup": "BS-200/330"
+    },
+    {
+     "model": "BS-200E",
+     "modelGroup": "BS-200E"
+    },
+    {
+     "model": "BS-240",
+     "modelGroup": "BS-240"
+    },
+    {
+     "model": "BS-240pro",
+     "modelGroup": "BS-240pro"
+    },
+    {
+     "model": "BS-300",
+     "modelGroup": "BS-300"
+    },
+    {
+     "model": "BS-380",
+     "modelGroup": "BS-380/390"
+    },
+    {
+     "model": "BS-390",
+     "modelGroup": "BS-380/390"
+    },
+    {
+     "model": "BS-400",
+     "modelGroup": "BS-400"
+    },
+    {
+     "model": "BS-430",
+     "modelGroup": "BS-430"
+    },
+    {
+     "model": "BS-480",
+     "modelGroup": "BS-480/490"
+    },
+    {
+     "model": "BS-490",
+     "modelGroup": "BS-480/490"
+    },
+    {
+     "model": "BS-600M",
+     "modelGroup": "BS-600M"
+    },
+    {
+     "model": "BS-620M",
+     "modelGroup": "BS-620M"
+    },
+    {
+     "model": "BS-800",
+     "modelGroup": "BS-800/800M"
+    },
+    {
+     "model": "BS-800M",
+     "modelGroup": "BS-800/800M"
+    },
+    {
+     "model": "BS-1000M",
+     "modelGroup": "BS-1000M"
+    },
+    {
+     "model": "BS-2000M",
+     "modelGroup": "BS-2000M"
+    },
+    {
+     "model": "BS-2800M",
+     "modelGroup": "BS-2800M"
+    }
+   ],
+   "targetSource": "ClinChem Multi Control Value Sheet (사용자 제공)"
+  },
+  {
+   "id": "roche",
+   "name": "Roche",
+   "models": [
+    {
+     "model": "cobas c 111",
+     "modelGroup": "cobas c 111"
+    },
+    {
+     "model": "cobas c 303 (cobas pure)",
+     "modelGroup": "cobas c 303 (cobas pure)"
+    },
+    {
+     "model": "cobas c 311",
+     "modelGroup": "cobas c 311"
+    },
+    {
+     "model": "cobas c 501",
+     "modelGroup": "cobas c 501"
+    },
+    {
+     "model": "cobas c 502",
+     "modelGroup": "cobas c 502"
+    },
+    {
+     "model": "cobas c 503 (cobas pro)",
+     "modelGroup": "cobas c 503 (cobas pro)"
+    },
+    {
+     "model": "cobas c 701",
+     "modelGroup": "cobas c 701"
+    },
+    {
+     "model": "cobas c 702",
+     "modelGroup": "cobas c 702"
+    },
+    {
+     "model": "cobas c 703 (cobas pro)",
+     "modelGroup": "cobas c 703 (cobas pro)"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "beckman",
+   "name": "Beckman Coulter",
+   "models": [
+    {
+     "model": "AU480",
+     "modelGroup": "AU480"
+    },
+    {
+     "model": "AU680",
+     "modelGroup": "AU680"
+    },
+    {
+     "model": "AU5800",
+     "modelGroup": "AU5800"
+    },
+    {
+     "model": "DxC 500 AU",
+     "modelGroup": "DxC 500 AU"
+    },
+    {
+     "model": "DxC 700 AU",
+     "modelGroup": "DxC 700 AU"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "siemens",
+   "name": "Siemens Healthineers",
+   "models": [
+    {
+     "model": "Atellica CI Analyzer",
+     "modelGroup": "Atellica CI Analyzer"
+    },
+    {
+     "model": "Atellica CH 930",
+     "modelGroup": "Atellica CH 930"
+    },
+    {
+     "model": "ADVIA Chemistry XPT",
+     "modelGroup": "ADVIA Chemistry XPT"
+    },
+    {
+     "model": "ADVIA 1800",
+     "modelGroup": "ADVIA 1800"
+    },
+    {
+     "model": "ADVIA 2400",
+     "modelGroup": "ADVIA 2400"
+    },
+    {
+     "model": "Dimension EXL 200",
+     "modelGroup": "Dimension EXL 200"
+    },
+    {
+     "model": "Dimension EXL with LM",
+     "modelGroup": "Dimension EXL with LM"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "abbott",
+   "name": "Abbott",
+   "models": [
+    {
+     "model": "ARCHITECT c4000",
+     "modelGroup": "ARCHITECT c4000"
+    },
+    {
+     "model": "ARCHITECT c8000",
+     "modelGroup": "ARCHITECT c8000"
+    },
+    {
+     "model": "ARCHITECT c16000",
+     "modelGroup": "ARCHITECT c16000"
+    },
+    {
+     "model": "Alinity c",
+     "modelGroup": "Alinity c"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "hitachi",
+   "name": "Hitachi",
+   "models": [
+    {
+     "model": "7180",
+     "modelGroup": "7180"
+    },
+    {
+     "model": "3100",
+     "modelGroup": "3100"
+    },
+    {
+     "model": "3500",
+     "modelGroup": "3500"
+    },
+    {
+     "model": "LABOSPECT 003",
+     "modelGroup": "LABOSPECT 003"
+    },
+    {
+     "model": "LST006 (LABOSPECT 006)",
+     "modelGroup": "LST006 (LABOSPECT 006)"
+    },
+    {
+     "model": "LABOSPECT 008 α",
+     "modelGroup": "LABOSPECT 008 α"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "biosystems",
+   "name": "BioSystems",
+   "models": [
+    {
+     "model": "A15",
+     "modelGroup": "A15"
+    },
+    {
+     "model": "A25",
+     "modelGroup": "A25"
+    },
+    {
+     "model": "BA200",
+     "modelGroup": "BA200"
+    },
+    {
+     "model": "BA400",
+     "modelGroup": "BA400"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "ortho",
+   "name": "Ortho Clinical Diagnostics (QuidelOrtho)",
+   "models": [
+    {
+     "model": "VITROS 4600",
+     "modelGroup": "VITROS 4600"
+    },
+    {
+     "model": "VITROS 5600",
+     "modelGroup": "VITROS 5600"
+    },
+    {
+     "model": "VITROS XT 7600",
+     "modelGroup": "VITROS XT 7600"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "randox",
+   "name": "Randox",
+   "models": [
+    {
+     "model": "RX monaco",
+     "modelGroup": "RX monaco"
+    },
+    {
+     "model": "RX daytona+",
+     "modelGroup": "RX daytona+"
+    },
+    {
+     "model": "RX imola",
+     "modelGroup": "RX imola"
+    },
+    {
+     "model": "RX modena",
+     "modelGroup": "RX modena"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "canon",
+   "name": "Canon Medical (Toshiba)",
+   "models": [
+    {
+     "model": "TBA-120FR",
+     "modelGroup": "TBA-120FR"
+    },
+    {
+     "model": "TBA-2000FR",
+     "modelGroup": "TBA-2000FR"
+    },
+    {
+     "model": "TBA-FX8",
+     "modelGroup": "TBA-FX8"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "daekwang",
+   "name": "대광 (Biotecnica BT 계열)",
+   "models": [
+    {
+     "model": "BT 1500",
+     "modelGroup": "BT 1500"
+    },
+    {
+     "model": "BT 3000 plus",
+     "modelGroup": "BT 3000 plus"
+    },
+    {
+     "model": "BT 3500",
+     "modelGroup": "BT 3500"
+    },
+    {
+     "model": "BT 4500",
+     "modelGroup": "BT 4500"
+    },
+    {
+     "model": "BT 15i",
+     "modelGroup": "BT 15i"
+    },
+    {
+     "model": "BT 35i",
+     "modelGroup": "BT 35i"
+    }
+   ],
+   "targetSource": null
+  }
  ]
 }
