@@ -27,3 +27,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# 빌드 결과 (Pages는 GitHub Actions로 배포)
+app/dist/
