@@ -41,7 +41,7 @@ function Header() {
     <header className="app-header no-print">
       <div className="brand" onClick={() => go(session ? '/' : '/login')}>
         <span className="brand-mark" aria-hidden>QC</span>
-        <span className="brand-name">QC 피어그룹 비교</span>
+        <span className="brand-name">나란히</span><span className="brand-sub">QC 피어그룹 비교</span>
       </div>
       {session && (
         <nav className="header-nav">
