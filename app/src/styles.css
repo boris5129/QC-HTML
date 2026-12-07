@@ -146,7 +146,7 @@ a.tile:hover { border-color: var(--sky-500); }
 .form-ok { color: #075985; background: var(--sky-100); border-radius: 6px; padding: 8px 12px; font-size: 14px; }
 .sticky-actions { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--bg) 30%); padding: 16px 0 8px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.entry-table td:nth-child(3) .cell-input { max-width: 140px; }
+.entry-table td:nth-child(3) .cell-input, .entry-table td:nth-child(4) .cell-input { max-width: 130px; }
 
 /* 5단계: 비교·기간 평균 */
 .picker { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin: 18px 0; }
@@ -389,3 +389,10 @@ td .badge { vertical-align: middle; }
 .faq summary { cursor: pointer; font-weight: 600; color: var(--navy-900); }
 .faq p { margin: 8px 0 0; color: var(--ink); }
 @media (max-width: 720px) { .help-grid { grid-template-columns: 1fr; } .board-date { margin-left: 0; width: 100%; } }
+
+/* 월간 요약표 */
+.sign-row { display: flex; gap: 48px; justify-content: flex-end; margin: 28px 0 12px; font-size: 14px; }
+.table-scroll.plain { max-height: none; border: 0; }
+.monthly-table td, .monthly-table th { white-space: nowrap; }
+@media print { .monthly-sheet .report-section { page-break-inside: auto; break-inside: auto; } .monthly-sheet h2 { break-after: avoid; } .monthly-table thead { display: table-header-group; } .monthly-table tr { break-inside: avoid; } .monthly-sheet .table-scroll { overflow: visible; } .monthly-table { font-size: 11px; } .monthly-table td, .monthly-table th { padding: 3px 6px; } }
+@page { margin: 12mm; }

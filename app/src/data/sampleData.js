@@ -57,6 +57,7 @@ const MEASURED = ['ALB', 'ALT', 'AST', 'TBIL', 'Ca', 'CHOL', 'HDL-C', 'TG', 'CRE
 
 // 시약 lot (가상): 같은 lot을 3곳 이상 쓰는 경우와 아닌 경우를 섞음
 const REAGENT_LOT = { I001: 'R2509A', I002: 'R2509A', I003: 'R2511C', I006: 'R2509A', I007: 'R2509A', I004: 'R2510B', I005: 'R2510B', I008: 'R2510B', I009: '', I010: 'R2508D', I011: 'R2511C' };
+const CAL_LOT = { I001: 'C2510', I002: 'C2510', I003: 'C2511', I004: 'C2510', I005: 'C2510', I006: 'C2510', I007: 'C2511', I008: 'C2509', I009: '', I010: 'C2509', I011: 'C2511' };
 const FULL_DAYS = 10; // 최근 10일: 전 항목, 거르는 날 없음
 
 export function buildSampleEntries(today = new Date()) {
@@ -103,6 +104,7 @@ export function buildSampleEntries(today = new Date()) {
             qcLotId: lot.id,
             openedDays: opened,
             reagentLot: REAGENT_LOT[ins.instrumentId] || '',
+            calLot: CAL_LOT[ins.instrumentId] || '',
             analyteCode: code,
             value,
             unit: ANALYTE_BY_CODE[code].unit,
