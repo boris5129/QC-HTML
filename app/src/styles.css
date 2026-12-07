@@ -258,3 +258,33 @@ td .badge { vertical-align: middle; }
 .terms th, .terms td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
 .terms th { background: var(--sky-50); }
 .app-footer a { color: var(--muted); }
+
+/* 보고서 출력 선택 */
+.report-pick { margin-top: 12px; display: grid; gap: 10px; }
+.pick-head, .pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.pick-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 12px; font-size: 14px; cursor: pointer; background: #fff; color: var(--navy-800); }
+.pick-chip.on { background: var(--sky-100); border-color: var(--sky-600); font-weight: 600; }
+.pick-chip input { margin: 0; }
+
+/* 한 번에 입력 */
+.bulk { margin-top: 18px; }
+.bulk-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.bulk-head h2 { margin: 0; font-size: 18px; }
+.bulk-body { margin-top: 12px; display: grid; gap: 10px; }
+.bulk-body h3 { font-size: 15px; margin: 8px 0 0; }
+.bulk-text { width: 100%; font: 14px/1.5 ui-monospace, Consolas, monospace; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; box-sizing: border-box; }
+.file-btn { cursor: pointer; display: inline-flex; align-items: center; }
+.table-scroll { overflow-x: auto; }
+.preview-scroll { max-height: 420px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; }
+.map-table td, .map-table th { white-space: nowrap; }
+.name-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 16px; }
+.name-map label { display: flex; align-items: center; gap: 8px; }
+.name-map label span { min-width: 90px; font-weight: 600; }
+.name-map label.unmatched span { color: #c2410c; }
+.preview-table tr.row-skip td { color: var(--muted); background: #f8fafc; }
+.preview-table tr.row-typo td { background: #fff7ed; }
+.warn-line { color: #9a3412; font-weight: 600; }
+.name-map label select { flex: 1; min-width: 0; max-width: 100%; }
+.name-map label span { flex: 0 0 auto; }
+.bulk .info-line .btn { margin-left: 10px; }

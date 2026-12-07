@@ -128,6 +128,19 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: !!ok, detail
   const dl = p.waitForEvent('download'); await p.click('text=엑셀 내려받기'); const d = await dl;
   const xlsx = path.join(tmp, 'report.xlsx'); await d.saveAs(xlsx);
   check('보고서 엑셀 내려받기', fs.statSync(xlsx).size > 1000);
+  // 보고서 출력 선택: 항목 직접 선택 + 포함할 내용 끄기
+  await p.click('.seg button:has-text("직접 선택")'); await p.waitForTimeout(150);
+  await p.click('button:has-text("모두 해제")');
+  const chip = p.locator('.pick-chip').first(); const chipName = (await chip.innerText()).trim(); await chip.click();
+  await p.locator('label.check-inline:has-text("그래프") input').uncheck();
+  await p.locator('label.check-inline:has-text("피어그룹 평균") input').uncheck(); await p.waitForTimeout(200);
+  const secs = await p.locator('.report-section').count();
+  check('보고서 항목 직접 선택', secs >= 1 && (await p.locator('.report-section h2').allInnerTexts()).every((t) => t.startsWith(chipName)), `${chipName} ${secs}개 구역`);
+  check('보고서 내용 끄기(그래프·피어그룹 평균)', (await p.locator('.report svg').count()) === 0 && !(await p.locator('.report-table thead').first().innerText()).includes('피어그룹'));
+  const dl3 = p.waitForEvent('download'); await p.click('text=엑셀 내려받기'); const d3 = await dl3;
+  const xlsx3 = path.join(tmp, 'report-pick.xlsx'); await d3.saveAs(xlsx3);
+  const ss = require('child_process').execSync(`unzip -p ${xlsx3} xl/sharedStrings.xml`).toString();
+  check('선택 보고서 엑셀에 고른 열만', !/>피어그룹 평균</.test(ss) && />체크리스트</.test(ss));
 
   // 8. lot 업로드(병원 → 미검증) → 운영자 승인
   await go('/lots');
