@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { useData } from '../data/DataContext.jsx';
 import { ANALYTES, ANALYTE_BY_CODE, LEVEL_CLASSES, MANUFACTURERS, levelClassOf, lotStatus } from '../data/catalog.js';
+import Checklist, { CHECKLIST_SD } from '../components/Checklist.jsx';
 import { MIN_HOSPITALS, anonymize, decimalsFor, diffVsTarget, fmt, mean, zClass } from '../lib/stats.js';
 
 function DiffCells({ value, target, dec }) {
@@ -189,9 +190,7 @@ function Detail({ code, onBack, dayEntries, target, anon, myId, lot, date, group
         <div className="stat"><span>우리 병원</span><strong className="num">{mine ? mine.value : '–'}</strong>{mine && <small className={`zcell ${zClass(mineZ)}`}>SD 배수 {fmt(mineZ, 2, true)}</small>}</div>
       </div>
 
-      {mine && mineZ != null && Math.abs(mineZ) >= 2 && (
-        <p className="info-line">목표와 차이가 있을 때 확인해 볼 항목은 7단계에서 체크리스트로 제공됩니다.</p>
-      )}
+
 
       <div className="card table-card">
         <table className="table compare-table">
@@ -238,6 +237,7 @@ function Detail({ code, onBack, dayEntries, target, anon, myId, lot, date, group
           )}
         </table>
       </div>
+      {mine && mineZ != null && Math.abs(mineZ) >= CHECKLIST_SD && <Checklist entry={mine} dayEntries={dayEntries} />}
     </>
   );
 }

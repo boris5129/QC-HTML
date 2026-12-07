@@ -8,7 +8,7 @@ import { TargetCell } from './Compare.jsx';
 
 // 우리 병원 기간 평균: 자기 병원 값만 사용. 다른 병원의 기간 평균은 어디에도 표시하지 않음.
 
-function LJChart({ points, target, dec }) {
+export function LJChart({ points, target, dec }) {
   const W = 920; const H = 280; const P = { l: 64, r: 16, t: 14, b: 34 };
   if (!points.length) return <p className="muted">이 기간에 입력이 없습니다.</p>;
   const center = target ? target.mean : mean(points.map((p) => p.value));

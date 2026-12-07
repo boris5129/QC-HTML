@@ -18,10 +18,14 @@ function load() {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s && Array.isArray(s.entries)) return s;
   } catch { /* 초기화 */ }
-  return { instruments: [], removedInstrumentIds: [], operators: [], removedOperatorIds: [], entries: [], qcLots: [], events: [] };
+  return { instruments: [], removedInstrumentIds: [], operators: [], removedOperatorIds: [], entries: [], qcLots: [], events: [], checklists: {} };
 }
 
 // 하루 1건 규칙의 키: 같은 병원·날짜·장비 묶음·QC lot(레벨 포함)·항목
+export function checklistKey(e) {
+  return [e.hospitalId, e.date, e.modelGroup, e.qcLotId, e.analyteCode].join('|');
+}
+
 export function entryKey(e) {
   return [e.hospitalId, e.date, e.manufacturerId, e.modelGroup, e.qcLotId, e.analyteCode].join('|');
 }
@@ -195,6 +199,11 @@ export function DataProvider({ children }) {
     });
   }, [lotById]);
 
+  // 원인 점검 체크리스트: 병원·날짜·장비 묶음·lot·항목 단위로 우리 병원에만 저장
+  const saveChecklist = useCallback((key, data) => {
+    setState((s) => ({ ...s, checklists: { ...(s.checklists || {}), [key]: { ...data, savedAt: new Date().toISOString() } } }));
+  }, []);
+
   const removeLot = useCallback((lotId) => {
     setState((s) => ({ ...s, qcLots: s.qcLots.filter((l) => l.id !== lotId) }));
   }, []);
@@ -205,9 +214,9 @@ export function DataProvider({ children }) {
   }, []);
 
   const value = useMemo(() => ({
-    instruments, operators, entries, qcLots, lotById, events: state.events, targetFor, provisionalList,
+    instruments, operators, entries, qcLots, lotById, events: state.events, checklists: state.checklists || {}, saveChecklist, targetFor, provisionalList,
     upsertInstrument, removeInstrument, addOperator, removeOperator, saveEntries, registerLots, registerBareLot, approveLot, approveAggregate, removeLot, logEvent, resetData,
-  }), [instruments, operators, entries, qcLots, lotById, state.events, targetFor, provisionalList, upsertInstrument, removeInstrument, addOperator, removeOperator, saveEntries, registerLots, registerBareLot, approveLot, approveAggregate, removeLot, logEvent, resetData]);
+  }), [instruments, operators, entries, qcLots, lotById, state.events, state.checklists, saveChecklist, targetFor, provisionalList, upsertInstrument, removeInstrument, addOperator, removeOperator, saveEntries, registerLots, registerBareLot, approveLot, approveAggregate, removeLot, logEvent, resetData]);
 
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
 }

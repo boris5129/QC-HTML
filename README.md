@@ -16,3 +16,4 @@
 - [1단계: 검사항목·단위](docs/01-qc-items.md)
 - [2단계: 데이터 구조와 피어그룹 키](docs/02-data-model.md)
 - [6단계: 목표값 등록과 미검증 표시](docs/06-target-import.md)
+- [7단계: 체크리스트와 보고서](docs/07-checklist-report.md)

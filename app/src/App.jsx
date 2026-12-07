@@ -9,6 +9,7 @@ import MyInstruments from './pages/MyInstruments.jsx';
 import Compare from './pages/Compare.jsx';
 import MyStats from './pages/MyStats.jsx';
 import { AdminLots, HospitalLots } from './pages/Lots.jsx';
+import Report from './pages/Report.jsx';
 import { DataProvider } from './data/DataContext.jsx';
 
 // 해시 라우팅: GitHub Pages와 로컬 파일(file://) 모두에서 새로고침해도 동작
@@ -27,7 +28,7 @@ import { go } from './nav.js';
 
 function SampleBanner() {
   return (
-    <div className="sample-banner" role="note">
+    <div className="sample-banner no-print" role="note">
       이 화면은 프로토타입입니다. <strong>샘플 데이터와 mock 로그인만</strong> 사용하며, 실제 병원 데이터를 입력하지 마세요.
     </div>
   );
@@ -36,7 +37,7 @@ function SampleBanner() {
 function Header() {
   const { session, hospital, logout } = useAuth();
   return (
-    <header className="app-header">
+    <header className="app-header no-print">
       <div className="brand" onClick={() => go(session ? '/' : '/login')}>
         <span className="brand-mark" aria-hidden>QC</span>
         <span className="brand-name">QC 피어그룹 비교</span>
@@ -53,6 +54,7 @@ function Header() {
               <a href="#/entry">QC 입력</a>
               <a href="#/compare">피어그룹 비교</a>
               <a href="#/stats">기간 평균</a>
+              <a href="#/report">보고서</a>
               <a href="#/instruments">내 장비 · 입력자</a>
               <a href="#/lots">QC lot 등록</a>
               <span className="who">{hospital?.name} <small>({hospital?.sido} · {hospital?.orgType})</small></span>
@@ -75,6 +77,7 @@ function Router() {
   }
   if (session.role === 'admin') return route === '/admin/lots' ? <AdminLots /> : <AdminApprovals />;
   if (route === '/lots') return <HospitalLots />;
+  if (route === '/report') return <Report />;
   if (route === '/entry') return <Entry />;
   if (route === '/instruments') return <MyInstruments />;
   if (route === '/compare') return <Compare />;
@@ -91,7 +94,7 @@ export default function App() {
       <main className="app-main">
         <Router />
       </main>
-      <footer className="app-footer">
+      <footer className="app-footer no-print">
         외부정도관리를 대체하지 않는 내부정도관리 보조 도구입니다. 제조사·업체로부터 비용을 받지 않습니다.
       </footer>
       </DataProvider>
