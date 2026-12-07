@@ -3,7 +3,8 @@ import { useAuth } from '../auth/AuthContext.jsx';
 import { useData } from '../data/DataContext.jsx';
 import { ANALYTES, ANALYTE_BY_CODE } from '../data/catalog.js';
 import { addDays, isoDate, today } from '../data/dates.js';
-import { decimalsFor, diffVsTarget, fmt, mean, sd, zClass } from '../lib/stats.js';
+import { MIN_HOSPITALS, decimalsFor, diffVsTarget, fmt, mean, sd, zClass } from '../lib/stats.js';
+import MiniLine from '../components/MiniLine.jsx';
 import { TargetCell } from './Compare.jsx';
 
 // 우리 병원 기간 평균: 자기 병원 값만 사용. 다른 병원의 기간 평균은 어디에도 표시하지 않음.
@@ -65,6 +66,25 @@ export default function MyStats() {
   const rows = ANALYTES.filter((a) => own.some((e) => e.analyteCode === a.code));
   const points = own.filter((e) => e.analyteCode === code).sort((a, b) => a.date.localeCompare(b.date));
   const a = ANALYTE_BY_CODE[code];
+
+  // 월간 추이 (최근 12개월): 우리 CV와 그 달 피어그룹 평균 대비 차이. 피어그룹 평균은 3곳 이상일 때만.
+  const monthly = useMemo(() => {
+    if (!ins || !lot) return [];
+    const months = [];
+    const d0 = new Date(); d0.setDate(1);
+    for (let i = 11; i >= 0; i -= 1) { const x = new Date(d0.getFullYear(), d0.getMonth() - i, 1); months.push(`${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`); }
+    const peer = entries.filter((e) => e.manufacturerId === ins.manufacturerId && e.modelGroup === ins.modelGroup && e.qcLotId === lot.id && e.analyteCode === code);
+    return months.map((m) => {
+      const inMonth = peer.filter((e) => e.date.startsWith(m));
+      const mineV = inMonth.filter((e) => e.hospitalId === hospital.hospitalId && e.instrumentId === instrumentId).map((e) => e.value);
+      const n = new Set(inMonth.map((e) => e.hospitalId)).size;
+      const pm = n >= MIN_HOSPITALS ? mean(inMonth.map((e) => e.value)) : null;
+      const mm = mean(mineV); const ms = sd(mineV);
+      return { m, count: mineV.length, mean: mm, cv: ms != null && mm ? (ms / mm) * 100 : null, peerN: n, peerMean: pm, diffPct: pm != null && mm != null ? ((mm - pm) / pm) * 100 : null };
+    });
+  }, [entries, ins, lot, code, hospital.hospitalId, instrumentId]);
+  const firstMonth = monthly.findIndex((r) => r.count > 0);
+  const shown = firstMonth < 0 ? [] : monthly.slice(firstMonth);
 
   if (!mine.length) return <div className="page"><h1>우리 병원 기간 평균</h1><div className="card"><p>등록된 장비가 없습니다.</p></div></div>;
 
@@ -133,6 +153,37 @@ export default function MyStats() {
         <section className="section card">
           <h2>{a.label} Levey-Jennings <span className="muted small">{range.from} ~ {range.to} · {lot?.level} lot {lot?.lot}</span></h2>
           <LJChart points={points} target={target(code)} dec={decimalsFor(target(code))} />
+        </section>
+      )}
+
+      {a && (
+        <section className="section card monthly">
+          <h2>{a.label} 월간 추이 <span className="muted small">최근 12개월 · {lot?.level} lot {lot?.lot}</span></h2>
+          <p className="muted small">피어그룹 평균은 같은 장비 묶음·lot·항목에서 그 달 {MIN_HOSPITALS}곳 이상일 때만 계산합니다. 다른 병원의 개별 값이나 기간 평균은 보여 주지 않습니다.</p>
+          {!shown.length ? <p className="muted">이 lot으로 입력한 달이 없습니다.</p> : (
+            <>
+              <div className="two-charts">
+                <div><h3>우리 CV (%)</h3><MiniLine labels={shown.map((r) => r.m.slice(2).replace('-', '.'))} dec={1} unit="%" series={[{ name: '우리 CV', values: shown.map((r) => r.cv), cls: 's-new' }]} height={200} ariaLabel="월별 우리 CV" /></div>
+                <div><h3>피어그룹 평균 대비 차이 (%)</h3><MiniLine labels={shown.map((r) => r.m.slice(2).replace('-', '.'))} dec={1} unit="%" zeroLine series={[{ name: '차이', values: shown.map((r) => r.diffPct), cls: 's-old' }]} height={200} ariaLabel="월별 피어그룹 평균 대비 차이" /></div>
+              </div>
+              <div className="table-scroll">
+                <table className="table">
+                  <thead><tr><th>월</th><th className="num">입력</th><th className="num">우리 평균</th><th className="num">우리 CV</th><th className="num">피어그룹 평균</th><th className="num">차이</th></tr></thead>
+                  <tbody>{shown.map((r) => {
+                    const dec = decimalsFor(target(code));
+                    return (
+                      <tr key={r.m}>
+                        <td>{r.m}</td><td className="num">{r.count}</td><td className="num">{fmt(r.mean, dec)}</td>
+                        <td className="num">{r.cv != null ? `${fmt(r.cv, 1)}%` : '–'}</td>
+                        <td className="num">{r.peerMean != null ? `${fmt(r.peerMean, dec)} (${r.peerN}곳)` : `– (${r.peerN}곳)`}</td>
+                        <td className="num">{r.diffPct != null ? `${fmt(r.diffPct, 1, true)}%` : '–'}</td>
+                      </tr>
+                    );
+                  })}</tbody>
+                </table>
+              </div>
+            </>
+          )}
         </section>
       )}
     </div>

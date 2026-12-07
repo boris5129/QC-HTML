@@ -288,3 +288,75 @@ td .badge { vertical-align: middle; }
 .name-map label select { flex: 1; min-width: 0; max-width: 100%; }
 .name-map label span { flex: 0 0 auto; }
 .bulk .info-line .btn { margin-left: 10px; }
+
+/* 운영 지표 · lot 교체 비교 · 월간 추이 */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 18px; }
+.metric { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.metric-k { font-size: 14px; font-weight: 600; color: var(--navy-900); }
+.metric-v { font-size: 28px; font-weight: 800; color: var(--navy-900); font-variant-numeric: tabular-nums; }
+.bars { width: 100%; height: auto; }
+.bars .axis { stroke: #cbd5e1; }
+.bars .bar { fill: var(--sky-500); }
+.mini-line { margin: 6px 0 0; }
+.mini-line svg { width: 100%; height: auto; }
+.ml-path { stroke-width: 2; }
+.ml-dot { stroke: #fff; stroke-width: 1.5; }
+.s-new .ml-path { stroke: var(--sky-600); } .s-new .ml-dot, .s-new .ml-swatch { fill: var(--sky-600); background: var(--sky-600); }
+.s-old .ml-path { stroke: #f08c2e; } .s-old .ml-dot, .s-old .ml-swatch { fill: #f08c2e; background: #f08c2e; }
+.ml-legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.ml-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ml-swatch { display: inline-block; width: 14px; height: 4px; border-radius: 2px; }
+.two-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.two-charts h3 { font-size: 14px; margin: 8px 0 0; color: var(--navy-900); }
+.monthly .table-scroll { max-height: none; margin-top: 12px; }
+.table-card.table-scroll { max-height: none; border: 1px solid var(--line); border-radius: var(--radius); }
+
+/* 모바일 화면 */
+@media (max-width: 1240px) {
+  .app-header { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 14px; }
+  .header-nav { overflow-x: auto; white-space: nowrap; gap: 14px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .header-nav a, .header-nav .who { flex: 0 0 auto; }
+  .header-nav .btn { flex: 0 0 auto; padding: 6px 12px; }
+}
+@media (max-width: 720px) {
+  .sample-banner { font-size: 12px; padding: 6px 10px; }
+  .brand-sub { display: none; }
+  .app-main { padding: 16px 12px 40px; }
+  .card { padding: 14px; }
+  .report { padding: 14px; }
+  h1 { font-size: 20px; }
+  .picker, .entry-controls { gap: 10px; }
+  .picker label, .entry-controls label { flex: 1 1 100%; }
+  .picker select, .picker input, .entry-controls select, .entry-controls input { width: 100%; max-width: none; font-size: 16px; }
+  .lv-box { flex: 1 1 100%; flex-wrap: wrap; }
+  .lv-box label { flex: 1 1 45%; }
+  .lv-box input { width: 100%; }
+  .seg { flex-wrap: wrap; }
+  .seg button { flex: 1 1 auto; padding: 8px 10px; }
+  .table-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table { font-size: 13px; }
+  .table th, .table td { padding: 8px 8px; white-space: nowrap; }
+  .table-card .table th:first-child, .table-card .table td:first-child { position: sticky; left: 0; background: #fff; z-index: 1; box-shadow: 1px 0 0 var(--line); }
+  .table-card .table th:first-child { background: var(--sky-50); }
+  .entry-table td:first-child .muted { display: none; }
+  .cell-input { font-size: 16px; min-height: 40px; min-width: 72px; }
+  .cell-input.num { max-width: 92px; }
+  .sticky-actions .btn { width: 100%; padding: 14px; font-size: 16px; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .stat strong { font-size: 18px; }
+  .two-charts { grid-template-columns: 1fr; }
+  .metric-v { font-size: 24px; }
+  .bulk-head { flex-direction: column; align-items: stretch; }
+  .name-map { grid-template-columns: 1fr; }
+  .actions { flex-wrap: wrap; }
+  .tile-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+  .card:has(> .table), .card:has(> table) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table td:first-child, .table th:first-child { white-space: normal; min-width: 84px; max-width: 130px; }
+  .legend { flex-wrap: wrap; }
+  .legend .zcell { white-space: nowrap; }
+  .mini-line .lj-label { font-size: 22px; }
+  .report { overflow-x: auto; }
+  .report-meta td { word-break: keep-all; white-space: normal; }
+  .pick-row, .pick-head { gap: 8px; }
+}
+.mini-line .lj-label { font-size: 14px; }
