@@ -6,6 +6,8 @@ import Home from './pages/Home.jsx';
 import AdminApprovals from './pages/AdminApprovals.jsx';
 import Entry from './pages/Entry.jsx';
 import MyInstruments from './pages/MyInstruments.jsx';
+import Compare from './pages/Compare.jsx';
+import MyStats from './pages/MyStats.jsx';
 import { DataProvider } from './data/DataContext.jsx';
 
 // 해시 라우팅: GitHub Pages와 로컬 파일(file://) 모두에서 새로고침해도 동작
@@ -45,6 +47,8 @@ function Header() {
           ) : (
             <>
               <a href="#/entry">QC 입력</a>
+              <a href="#/compare">피어그룹 비교</a>
+              <a href="#/stats">기간 평균</a>
               <a href="#/instruments">내 장비 · 입력자</a>
               <span className="who">{hospital?.name} <small>({hospital?.sido} · {hospital?.orgType})</small></span>
             </>
@@ -68,6 +72,8 @@ function Router() {
   if (session.role === 'admin') return <AdminApprovals />;
   if (route === '/entry') return <Entry />;
   if (route === '/instruments') return <MyInstruments />;
+  if (route === '/compare') return <Compare />;
+  if (route === '/stats') return <MyStats />;
   return <Home />;
 }
 

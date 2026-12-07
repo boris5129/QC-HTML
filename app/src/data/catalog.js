@@ -28,3 +28,13 @@ export function manufacturerName(id) {
 export function levelNo(level) {
   return String(level).replace(/[^0-9]/g, '');
 }
+
+// QC 레벨 구분 (L = Low, N = Normal, H = High)
+export const LEVEL_CLASSES = [
+  { id: 'L', label: 'L (Low)' },
+  { id: 'N', label: 'N (Normal)' },
+  { id: 'H', label: 'H (High)' },
+];
+export function levelClassOf(lot) {
+  return lot?.levelClass || 'N';
+}

@@ -69,7 +69,7 @@ peerKey = manufacturerId | modelGroup | qcProduct | qcLot | qcLevel | analyteCod
 tabKey  = peerKey | date
 ```
 
-- 탭 탐색: 장비 모델(modelGroup) → QC lot(+레벨) → 날짜 → 검사항목
+- 탭 탐색: 제조사 → 장비 모델(modelGroup) → QC 레벨(L·N·H) → QC 종류·lot → 날짜 → 검사항목 (요약표에서 항목 선택)
 - 탭 안에서는 `reagentLot`으로 묶어서 표시 (미입력은 "시약 lot 미입력" 묶음)
 - 비교 대상: 같은 tabKey의 모든 병원 입력값
 
