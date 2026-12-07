@@ -14,6 +14,10 @@ import AdminMetrics from './pages/AdminMetrics.jsx';
 import LotChange from './pages/LotChange.jsx';
 import Terms from './pages/Terms.jsx';
 import { DataProvider } from './data/DataContext.jsx';
+import { BoardProvider, useBoardBadge } from './data/BoardContext.jsx';
+import { AdminBoard, HospitalBoard } from './pages/Board.jsx';
+import Help from './pages/Help.jsx';
+import Backup from './pages/Backup.jsx';
 
 // 해시 라우팅: GitHub Pages와 로컬 파일(file://) 모두에서 새로고침해도 동작
 function useHashRoute() {
@@ -39,6 +43,8 @@ function SampleBanner() {
 
 function Header() {
   const { session, hospital, logout } = useAuth();
+  const badge = useBoardBadge(hospital?.hospitalId, session?.role === 'admin');
+  const Badge = () => (badge ? <span className="nav-badge" aria-label={`새 소식 ${badge}건`}>{badge}</span> : null);
   return (
     <header className="app-header no-print">
       <div className="brand" onClick={() => go(session ? '/' : '/login')}>
@@ -52,6 +58,7 @@ function Header() {
               <a href="#/admin">가입 승인</a>
               <a href="#/admin/lots">목표값 · lot 관리</a>
               <a href="#/admin/metrics">운영 지표</a>
+              <a href="#/admin/board">공지 · 문의<Badge /></a>
             </>
           ) : (
             <>
@@ -62,6 +69,8 @@ function Header() {
               <a href="#/report">보고서</a>
               <a href="#/instruments">내 장비 · 입력자</a>
               <a href="#/lots">QC lot 등록</a>
+              <a href="#/board">공지 · 문의<Badge /></a>
+              <a href="#/help">도움말</a>
               <span className="who">{hospital?.name} <small>({hospital?.sido} · {hospital?.orgType})</small></span>
             </>
           )}
@@ -77,11 +86,19 @@ function Router() {
   const { session } = useAuth();
 
   if (route.startsWith('/terms')) return <Terms />;
+  if (route === '/help') return <Help />;
   if (!session) {
     if (route === '/signup') return <Signup />;
     return <Login />;
   }
-  if (session.role === 'admin') return route === '/admin/lots' ? <AdminLots /> : route === '/admin/metrics' ? <AdminMetrics /> : <AdminApprovals />;
+  if (session.role === 'admin') {
+    if (route === '/admin/lots') return <AdminLots />;
+    if (route === '/admin/metrics') return <AdminMetrics />;
+    if (route === '/admin/board') return <AdminBoard />;
+    return <AdminApprovals />;
+  }
+  if (route === '/board') return <HospitalBoard />;
+  if (route === '/backup') return <Backup />;
   if (route === '/lotchange') return <LotChange />;
   if (route === '/lots') return <HospitalLots />;
   if (route === '/report') return <Report />;
@@ -96,6 +113,7 @@ export default function App() {
   return (
     <AuthProvider>
       <DataProvider>
+      <BoardProvider>
       <SampleBanner />
       <Header />
       <main className="app-main">
@@ -103,8 +121,9 @@ export default function App() {
       </main>
       <footer className="app-footer no-print">
         외부정도관리를 대체하지 않는 내부정도관리 보조 도구입니다. 제조사·업체로부터 비용을 받지 않습니다.
-        <br /><a href="#/terms/tos">이용약관</a> · <a href="#/terms/privacy">개인정보 처리방침</a> · <a href="#/terms/consent">집계 데이터 이용 동의</a> <span className="muted">(초안)</span>
+        <br /><a href="#/terms/tos">이용약관</a> · <a href="#/terms/privacy">개인정보 처리방침</a> · <a href="#/terms/consent">집계 데이터 이용 동의</a> <span className="muted">(초안)</span> · <a href="#/help">사용 안내</a>
       </footer>
+      </BoardProvider>
       </DataProvider>
     </AuthProvider>
   );

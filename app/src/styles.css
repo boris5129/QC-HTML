@@ -360,3 +360,32 @@ td .badge { vertical-align: middle; }
   .pick-row, .pick-head { gap: 8px; }
 }
 .mini-line .lj-label { font-size: 14px; }
+
+/* 공지·문의, 사용 안내 */
+.nav-badge { display: inline-block; min-width: 18px; margin-left: 4px; padding: 0 5px; border-radius: 999px; background: var(--sky-600); color: #fff; font-size: 11px; line-height: 18px; text-align: center; vertical-align: 1px; }
+.board-tabs { margin: 14px 0 0; }
+.board-list { list-style: none; margin: 0; padding: 0; }
+.board-item { border-bottom: 1px solid var(--line); }
+.board-item:last-child { border-bottom: 0; }
+.board-title { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: none; border: 0; padding: 12px 2px; font: inherit; text-align: left; cursor: pointer; color: var(--ink); }
+.board-title.static { cursor: default; }
+.board-date { margin-left: auto; }
+.board-body { padding: 0 2px 14px; white-space: pre-wrap; }
+.board-body p { margin: 0 0 8px; }
+.badge-cat { background: #f1f5f9; color: var(--navy-800); }
+.new-dot { font-size: 10px; font-weight: 800; color: #fff; background: #f08c2e; border-radius: 999px; padding: 0 6px; }
+.answer { background: var(--sky-50); border-left: 3px solid var(--sky-500); padding: 8px 12px; border-radius: 6px; margin-top: 8px; }
+.answer p { margin: 4px 0 0; }
+.answer-form textarea, .form textarea { font: inherit; font-weight: 400; width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; }
+.home-notices ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.home-notices a { color: var(--navy-800); }
+.help-search { font: inherit; width: 100%; max-width: 420px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-top: 10px; }
+.start-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.start-steps p { margin: 2px 0 0; }
+.help-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 10px; }
+.help-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy-900); }
+.help-card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.faq { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--navy-900); }
+.faq p { margin: 8px 0 0; color: var(--ink); }
+@media (max-width: 720px) { .help-grid { grid-template-columns: 1fr; } .board-date { margin-left: 0; width: 100%; } }
