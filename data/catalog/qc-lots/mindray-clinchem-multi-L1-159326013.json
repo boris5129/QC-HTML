@@ -1,0 +1,3826 @@
+{
+ "manufacturer": "Mindray",
+ "distributorKr": "메디스타",
+ "product": "ClinChem Multi Control",
+ "level": "Level 1",
+ "lot": "159326013",
+ "expiry": "2028-06-30",
+ "source": "제조사 Value Sheet (사용자 제공 PDF)",
+ "sourceFiles": [
+  "ClinChem_Multi_Control_level_1_159326013BS-430-1000.pdf",
+  "ClinChem_Multi_Control_level_1_159326013BS-120-400.pdf"
+ ],
+ "targets": {
+  "BS-430": {
+   "ALB": {
+    "mean": 3.2,
+    "sd": 0.16,
+    "printedRange": [
+     2.88,
+     3.52
+    ]
+   },
+   "ALP": {
+    "mean": 86.3,
+    "sd": 4.6,
+    "printedRange": [
+     77.1,
+     95.5
+    ]
+   },
+   "ALT": {
+    "mean": 60.7,
+    "sd": 3.0,
+    "printedRange": [
+     54.7,
+     66.7
+    ]
+   },
+   "AMY": {
+    "mean": 84.3,
+    "sd": 4.2,
+    "printedRange": [
+     84.4,
+     92.7
+    ],
+    "note": "인쇄된 범위가 평균±2SD와 다름"
+   },
+   "AST": {
+    "mean": 47.1,
+    "sd": 2.4,
+    "printedRange": [
+     42.3,
+     51.9
+    ]
+   },
+   "DBIL": {
+    "mean": 0.66,
+    "sd": 0.05,
+    "printedRange": [
+     0.56,
+     0.76
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.74,
+    "sd": 0.32,
+    "printedRange": [
+     8.1,
+     9.38
+    ]
+   },
+   "CHOL": {
+    "mean": 101.0,
+    "sd": 4.6,
+    "printedRange": [
+     91.8,
+     110.2
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.1,
+    "sd": 2.4,
+    "printedRange": [
+     28.3,
+     37.9
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.1,
+    "sd": 2.4,
+    "printedRange": [
+     33.3,
+     42.9
+    ]
+   },
+   "LDL-C": {
+    "mean": 59.1,
+    "sd": 4.6,
+    "printedRange": [
+     49.9,
+     68.3
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 65.0,
+    "sd": 4.6,
+    "printedRange": [
+     55.8,
+     74.2
+    ]
+   },
+   "CK": {
+    "mean": 149.0,
+    "sd": 7.0,
+    "printedRange": [
+     135.0,
+     163.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 45.9,
+    "sd": 3.5,
+    "printedRange": [
+     38.9,
+     52.9
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.8,
+    "sd": 2.4,
+    "printedRange": [
+     43.0,
+     52.6
+    ]
+   },
+   "ApoB": {
+    "mean": 47.4,
+    "sd": 3.7,
+    "printedRange": [
+     40.0,
+     54.8
+    ]
+   },
+   "CRP II": {
+    "mean": 0.64,
+    "sd": 0.06,
+    "printedRange": [
+     0.52,
+     0.76
+    ]
+   },
+   "LDH": {
+    "mean": 167.0,
+    "sd": 8.0,
+    "printedRange": [
+     151.0,
+     183.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.05,
+    "sd": 0.08,
+    "printedRange": [
+     1.89,
+     2.21
+    ]
+   },
+   "P": {
+    "mean": 3.84,
+    "sd": 0.19,
+    "printedRange": [
+     3.46,
+     4.22
+    ]
+   },
+   "TP": {
+    "mean": 5.1,
+    "sd": 0.26,
+    "printedRange": [
+     4.58,
+     5.62
+    ]
+   },
+   "TG": {
+    "mean": 116.0,
+    "sd": 5.0,
+    "printedRange": [
+     106.0,
+     126.0
+    ]
+   },
+   "UA": {
+    "mean": 5.31,
+    "sd": 0.24,
+    "printedRange": [
+     4.83,
+     5.79
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 2.0,
+    "printedRange": [
+     15.3,
+     23.3
+    ]
+   },
+   "LIP": {
+    "mean": 45.8,
+    "sd": 3.1,
+    "printedRange": [
+     39.6,
+     52.0
+    ]
+   },
+   "Fe": {
+    "mean": 109.0,
+    "sd": 7.0,
+    "printedRange": [
+     95.0,
+     123.0
+    ]
+   },
+   "ASO": {
+    "mean": 110.0,
+    "sd": 12.0,
+    "printedRange": [
+     86.0,
+     134.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 123.0,
+    "sd": 4.0,
+    "printedRange": [
+     115.0,
+     131.0
+    ]
+   },
+   "K": {
+    "mean": 3.67,
+    "sd": 0.13,
+    "printedRange": [
+     3.41,
+     3.93
+    ]
+   },
+   "Cl": {
+    "mean": 88.1,
+    "sd": 3.0,
+    "printedRange": [
+     82.1,
+     94.1
+    ]
+   }
+  },
+  "BS-480/490": {
+   "ALB": {
+    "mean": 3.18,
+    "sd": 0.16,
+    "printedRange": [
+     2.86,
+     3.5
+    ]
+   },
+   "ALP": {
+    "mean": 86.9,
+    "sd": 4.6,
+    "printedRange": [
+     77.7,
+     96.1
+    ]
+   },
+   "ALT": {
+    "mean": 59.6,
+    "sd": 3.0,
+    "printedRange": [
+     53.6,
+     65.6
+    ]
+   },
+   "AMY": {
+    "mean": 83.9,
+    "sd": 4.2,
+    "printedRange": [
+     83.9,
+     92.3
+    ],
+    "note": "인쇄된 범위가 평균±2SD와 다름"
+   },
+   "AST": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.66,
+    "sd": 0.05,
+    "printedRange": [
+     0.56,
+     0.76
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.86,
+    "sd": 0.32,
+    "printedRange": [
+     8.22,
+     9.5
+    ]
+   },
+   "CHOL": {
+    "mean": 101.0,
+    "sd": 4.6,
+    "printedRange": [
+     91.8,
+     110.2
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.6,
+    "sd": 2.4,
+    "printedRange": [
+     28.8,
+     38.4
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.6,
+    "sd": 2.4,
+    "printedRange": [
+     33.8,
+     43.4
+    ]
+   },
+   "LDL-C": {
+    "mean": 60.7,
+    "sd": 4.6,
+    "printedRange": [
+     51.5,
+     69.9
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 66.8,
+    "sd": 4.6,
+    "printedRange": [
+     57.6,
+     76.0
+    ]
+   },
+   "CK": {
+    "mean": 147.0,
+    "sd": 7.0,
+    "printedRange": [
+     133.0,
+     161.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 47.5,
+    "sd": 3.4,
+    "printedRange": [
+     40.7,
+     54.3
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.4,
+    "sd": 2.4,
+    "printedRange": [
+     42.6,
+     52.2
+    ]
+   },
+   "ApoB": {
+    "mean": 47.0,
+    "sd": 3.7,
+    "printedRange": [
+     39.6,
+     54.4
+    ]
+   },
+   "CRP II": {
+    "mean": 0.62,
+    "sd": 0.06,
+    "printedRange": [
+     0.5,
+     0.74
+    ]
+   },
+   "LDH": {
+    "mean": 166.0,
+    "sd": 8.0,
+    "printedRange": [
+     150.0,
+     182.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.06,
+    "sd": 0.08,
+    "printedRange": [
+     1.9,
+     2.22
+    ]
+   },
+   "P": {
+    "mean": 3.91,
+    "sd": 0.19,
+    "printedRange": [
+     3.53,
+     4.29
+    ]
+   },
+   "TP": {
+    "mean": 5.1,
+    "sd": 0.26,
+    "printedRange": [
+     4.58,
+     5.62
+    ]
+   },
+   "TG": {
+    "mean": 116.0,
+    "sd": 5.0,
+    "printedRange": [
+     106.0,
+     126.0
+    ]
+   },
+   "UA": {
+    "mean": 5.31,
+    "sd": 0.24,
+    "printedRange": [
+     4.83,
+     5.79
+    ]
+   },
+   "BUN": {
+    "mean": 19.1,
+    "sd": 2.0,
+    "printedRange": [
+     15.1,
+     23.1
+    ]
+   },
+   "LIP": {
+    "mean": 45.5,
+    "sd": 3.1,
+    "printedRange": [
+     39.3,
+     51.7
+    ]
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": {
+    "mean": 107.0,
+    "sd": 12.0,
+    "printedRange": [
+     83.0,
+     131.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 124.0,
+    "sd": 4.0,
+    "printedRange": [
+     116.0,
+     132.0
+    ]
+   },
+   "K": {
+    "mean": 3.7,
+    "sd": 0.13,
+    "printedRange": [
+     3.44,
+     3.96
+    ]
+   },
+   "Cl": {
+    "mean": 89.5,
+    "sd": 3.0,
+    "printedRange": [
+     83.5,
+     95.5
+    ]
+   }
+  },
+  "BS-600M": {
+   "ALB": {
+    "mean": 3.19,
+    "sd": 0.16,
+    "printedRange": [
+     2.87,
+     3.51
+    ]
+   },
+   "ALP": {
+    "mean": 86.9,
+    "sd": 4.6,
+    "printedRange": [
+     77.7,
+     96.1
+    ]
+   },
+   "ALT": {
+    "mean": 59.6,
+    "sd": 3.0,
+    "printedRange": [
+     53.6,
+     65.6
+    ]
+   },
+   "AMY": {
+    "mean": 83.9,
+    "sd": 4.2,
+    "printedRange": [
+     83.9,
+     92.3
+    ],
+    "note": "인쇄된 범위가 평균±2SD와 다름"
+   },
+   "AST": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.67,
+    "sd": 0.05,
+    "printedRange": [
+     0.57,
+     0.77
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.82,
+    "sd": 0.32,
+    "printedRange": [
+     8.18,
+     9.46
+    ]
+   },
+   "CHOL": {
+    "mean": 99.4,
+    "sd": 4.6,
+    "printedRange": [
+     90.2,
+     108.6
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.6,
+    "sd": 2.4,
+    "printedRange": [
+     28.8,
+     38.4
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.6,
+    "sd": 2.4,
+    "printedRange": [
+     33.8,
+     43.4
+    ]
+   },
+   "LDL-C": {
+    "mean": 60.3,
+    "sd": 4.6,
+    "printedRange": [
+     51.1,
+     69.5
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 66.3,
+    "sd": 4.6,
+    "printedRange": [
+     57.1,
+     75.5
+    ]
+   },
+   "CK": {
+    "mean": 147.0,
+    "sd": 7.0,
+    "printedRange": [
+     133.0,
+     161.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 47.5,
+    "sd": 3.4,
+    "printedRange": [
+     40.7,
+     54.3
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.4,
+    "sd": 2.4,
+    "printedRange": [
+     42.6,
+     52.2
+    ]
+   },
+   "ApoB": {
+    "mean": 47.0,
+    "sd": 3.7,
+    "printedRange": [
+     39.6,
+     54.4
+    ]
+   },
+   "CRP II": {
+    "mean": 0.63,
+    "sd": 0.06,
+    "printedRange": [
+     0.51,
+     0.75
+    ]
+   },
+   "LDH": {
+    "mean": 165.0,
+    "sd": 8.0,
+    "printedRange": [
+     149.0,
+     181.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.06,
+    "sd": 0.08,
+    "printedRange": [
+     1.9,
+     2.22
+    ]
+   },
+   "P": {
+    "mean": 3.91,
+    "sd": 0.19,
+    "printedRange": [
+     3.53,
+     4.29
+    ]
+   },
+   "TP": {
+    "mean": 5.18,
+    "sd": 0.26,
+    "printedRange": [
+     4.66,
+     5.7
+    ]
+   },
+   "TG": {
+    "mean": 115.0,
+    "sd": 5.0,
+    "printedRange": [
+     105.0,
+     125.0
+    ]
+   },
+   "UA": {
+    "mean": 5.34,
+    "sd": 0.24,
+    "printedRange": [
+     4.86,
+     5.82
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 2.0,
+    "printedRange": [
+     15.3,
+     23.3
+    ]
+   },
+   "LIP": {
+    "mean": 45.5,
+    "sd": 3.1,
+    "printedRange": [
+     39.3,
+     51.7
+    ]
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": {
+    "mean": 107.0,
+    "sd": 12.0,
+    "printedRange": [
+     83.0,
+     131.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 122.0,
+    "sd": 4.0,
+    "printedRange": [
+     114.0,
+     130.0
+    ]
+   },
+   "K": {
+    "mean": 3.86,
+    "sd": 0.13,
+    "printedRange": [
+     3.6,
+     4.12
+    ]
+   },
+   "Cl": {
+    "mean": 90.2,
+    "sd": 2.9,
+    "printedRange": [
+     84.4,
+     96.0
+    ]
+   }
+  },
+  "BS-620M": {
+   "ALB": {
+    "mean": 3.19,
+    "sd": 0.16,
+    "printedRange": [
+     2.87,
+     3.51
+    ]
+   },
+   "ALP": {
+    "mean": 86.9,
+    "sd": 4.6,
+    "printedRange": [
+     77.7,
+     96.1
+    ]
+   },
+   "ALT": {
+    "mean": 59.6,
+    "sd": 3.0,
+    "printedRange": [
+     53.6,
+     65.6
+    ]
+   },
+   "AMY": {
+    "mean": 83.9,
+    "sd": 4.2,
+    "printedRange": [
+     83.9,
+     92.3
+    ],
+    "note": "인쇄된 범위가 평균±2SD와 다름"
+   },
+   "AST": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.67,
+    "sd": 0.05,
+    "printedRange": [
+     0.57,
+     0.77
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.82,
+    "sd": 0.32,
+    "printedRange": [
+     8.18,
+     9.46
+    ]
+   },
+   "CHOL": {
+    "mean": 99.4,
+    "sd": 4.6,
+    "printedRange": [
+     90.2,
+     108.6
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.6,
+    "sd": 2.4,
+    "printedRange": [
+     28.8,
+     38.4
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.6,
+    "sd": 2.4,
+    "printedRange": [
+     33.8,
+     43.4
+    ]
+   },
+   "LDL-C": {
+    "mean": 60.3,
+    "sd": 4.6,
+    "printedRange": [
+     51.1,
+     69.5
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 66.3,
+    "sd": 4.0,
+    "printedRange": [
+     58.3,
+     74.3
+    ]
+   },
+   "CK": {
+    "mean": 147.0,
+    "sd": 7.0,
+    "printedRange": [
+     133.0,
+     161.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 47.5,
+    "sd": 3.4,
+    "printedRange": [
+     40.7,
+     54.3
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.4,
+    "sd": 2.4,
+    "printedRange": [
+     42.6,
+     52.2
+    ]
+   },
+   "ApoB": {
+    "mean": 47.0,
+    "sd": 3.7,
+    "printedRange": [
+     39.6,
+     54.4
+    ]
+   },
+   "CRP II": {
+    "mean": 0.63,
+    "sd": 0.06,
+    "printedRange": [
+     0.51,
+     0.75
+    ]
+   },
+   "LDH": {
+    "mean": 165.0,
+    "sd": 8.0,
+    "printedRange": [
+     149.0,
+     181.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.06,
+    "sd": 0.08,
+    "printedRange": [
+     1.9,
+     2.22
+    ]
+   },
+   "P": {
+    "mean": 3.91,
+    "sd": 0.19,
+    "printedRange": [
+     3.53,
+     4.29
+    ]
+   },
+   "TP": {
+    "mean": 5.18,
+    "sd": 0.26,
+    "printedRange": [
+     4.66,
+     5.7
+    ]
+   },
+   "TG": {
+    "mean": 115.0,
+    "sd": 5.0,
+    "printedRange": [
+     105.0,
+     125.0
+    ]
+   },
+   "UA": {
+    "mean": 5.34,
+    "sd": 0.24,
+    "printedRange": [
+     4.86,
+     5.82
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 2.0,
+    "printedRange": [
+     15.3,
+     23.3
+    ]
+   },
+   "LIP": {
+    "mean": 45.5,
+    "sd": 3.1,
+    "printedRange": [
+     39.3,
+     51.7
+    ]
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": {
+    "mean": 107.0,
+    "sd": 12.0,
+    "printedRange": [
+     83.0,
+     131.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 122.0,
+    "sd": 4.0,
+    "printedRange": [
+     114.0,
+     130.0
+    ]
+   },
+   "K": {
+    "mean": 3.86,
+    "sd": 0.13,
+    "printedRange": [
+     3.6,
+     4.12
+    ]
+   },
+   "Cl": {
+    "mean": 90.2,
+    "sd": 3.1,
+    "printedRange": [
+     84.0,
+     96.4
+    ]
+   }
+  },
+  "BS-800/800M": {
+   "ALB": {
+    "mean": 3.24,
+    "sd": 0.16,
+    "printedRange": [
+     2.92,
+     3.56
+    ]
+   },
+   "ALP": {
+    "mean": 86.4,
+    "sd": 4.6,
+    "printedRange": [
+     77.2,
+     95.6
+    ]
+   },
+   "ALT": {
+    "mean": 60.7,
+    "sd": 3.0,
+    "printedRange": [
+     54.7,
+     66.7
+    ]
+   },
+   "AMY": {
+    "mean": 84.5,
+    "sd": 4.2,
+    "printedRange": [
+     84.2,
+     92.9
+    ],
+    "note": "인쇄된 범위가 평균±2SD와 다름"
+   },
+   "AST": {
+    "mean": 47.1,
+    "sd": 2.4,
+    "printedRange": [
+     42.3,
+     51.9
+    ]
+   },
+   "DBIL": {
+    "mean": 0.66,
+    "sd": 0.05,
+    "printedRange": [
+     0.56,
+     0.76
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.86,
+    "sd": 0.32,
+    "printedRange": [
+     8.22,
+     9.5
+    ]
+   },
+   "CHOL": {
+    "mean": 101.0,
+    "sd": 4.6,
+    "printedRange": [
+     91.8,
+     110.2
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.7,
+    "sd": 2.4,
+    "printedRange": [
+     28.9,
+     38.5
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.8,
+    "sd": 2.4,
+    "printedRange": [
+     34.0,
+     43.6
+    ]
+   },
+   "LDL-C": {
+    "mean": 59.9,
+    "sd": 4.6,
+    "printedRange": [
+     50.7,
+     69.1
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 65.9,
+    "sd": 4.0,
+    "printedRange": [
+     57.9,
+     73.9
+    ]
+   },
+   "CK": {
+    "mean": 149.0,
+    "sd": 7.0,
+    "printedRange": [
+     135.0,
+     163.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 46.7,
+    "sd": 3.4,
+    "printedRange": [
+     39.9,
+     53.5
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.07,
+    "sd": 0.05,
+    "printedRange": [
+     0.97,
+     1.17
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.8,
+    "sd": 2.4,
+    "printedRange": [
+     43.0,
+     52.6
+    ]
+   },
+   "ApoB": {
+    "mean": 48.3,
+    "sd": 3.7,
+    "printedRange": [
+     40.9,
+     55.7
+    ]
+   },
+   "CRP II": {
+    "mean": 0.62,
+    "sd": 0.06,
+    "printedRange": [
+     0.5,
+     0.74
+    ]
+   },
+   "LDH": {
+    "mean": 166.0,
+    "sd": 8.0,
+    "printedRange": [
+     150.0,
+     182.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.05,
+    "sd": 0.08,
+    "printedRange": [
+     1.89,
+     2.21
+    ]
+   },
+   "P": {
+    "mean": 3.91,
+    "sd": 0.19,
+    "printedRange": [
+     3.53,
+     4.29
+    ]
+   },
+   "TP": {
+    "mean": 5.1,
+    "sd": 0.26,
+    "printedRange": [
+     4.58,
+     5.62
+    ]
+   },
+   "TG": {
+    "mean": 116.0,
+    "sd": 5.0,
+    "printedRange": [
+     106.0,
+     126.0
+    ]
+   },
+   "UA": {
+    "mean": 5.31,
+    "sd": 0.24,
+    "printedRange": [
+     4.83,
+     5.79
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 2.0,
+    "printedRange": [
+     15.3,
+     23.3
+    ]
+   },
+   "LIP": {
+    "mean": 45.1,
+    "sd": 3.1,
+    "printedRange": [
+     38.9,
+     51.3
+    ]
+   },
+   "Fe": {
+    "mean": 108.0,
+    "sd": 7.0,
+    "printedRange": [
+     94.0,
+     122.0
+    ]
+   },
+   "ASO": {
+    "mean": 110.0,
+    "sd": 12.0,
+    "printedRange": [
+     86.0,
+     134.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 114.0,
+    "sd": 4.0,
+    "printedRange": [
+     106.0,
+     122.0
+    ]
+   },
+   "K": {
+    "mean": 3.56,
+    "sd": 0.13,
+    "printedRange": [
+     3.3,
+     3.82
+    ]
+   },
+   "Cl": {
+    "mean": 89.2,
+    "sd": 3.0,
+    "printedRange": [
+     83.2,
+     95.2
+    ]
+   }
+  },
+  "BS-1000M": {
+   "ALB": {
+    "mean": 3.19,
+    "sd": 0.16,
+    "printedRange": [
+     2.87,
+     3.51
+    ]
+   },
+   "ALP": {
+    "mean": 86.9,
+    "sd": 4.6,
+    "printedRange": [
+     77.7,
+     96.1
+    ]
+   },
+   "ALT": {
+    "mean": 59.6,
+    "sd": 3.0,
+    "printedRange": [
+     53.6,
+     65.6
+    ]
+   },
+   "AMY": {
+    "mean": 83.9,
+    "sd": 4.2,
+    "printedRange": [
+     83.9,
+     92.3
+    ],
+    "note": "인쇄된 범위가 평균±2SD와 다름"
+   },
+   "AST": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.67,
+    "sd": 0.05,
+    "printedRange": [
+     0.57,
+     0.77
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.74,
+    "sd": 0.32,
+    "printedRange": [
+     8.1,
+     9.38
+    ]
+   },
+   "CHOL": {
+    "mean": 99.4,
+    "sd": 4.6,
+    "printedRange": [
+     90.2,
+     108.6
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.6,
+    "sd": 2.5,
+    "printedRange": [
+     28.6,
+     38.6
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.6,
+    "sd": 2.4,
+    "printedRange": [
+     33.8,
+     43.4
+    ]
+   },
+   "LDL-C": {
+    "mean": 60.3,
+    "sd": 4.6,
+    "printedRange": [
+     51.1,
+     69.5
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 66.3,
+    "sd": 4.0,
+    "printedRange": [
+     58.3,
+     74.3
+    ]
+   },
+   "CK": {
+    "mean": 147.0,
+    "sd": 7.0,
+    "printedRange": [
+     133.0,
+     161.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 47.5,
+    "sd": 3.4,
+    "printedRange": [
+     40.7,
+     54.3
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.4,
+    "sd": 2.4,
+    "printedRange": [
+     42.6,
+     52.2
+    ]
+   },
+   "ApoB": {
+    "mean": 47.0,
+    "sd": 3.7,
+    "printedRange": [
+     39.6,
+     54.4
+    ]
+   },
+   "CRP II": {
+    "mean": 0.63,
+    "sd": 0.06,
+    "printedRange": [
+     0.51,
+     0.75
+    ]
+   },
+   "LDH": {
+    "mean": 165.0,
+    "sd": 8.0,
+    "printedRange": [
+     149.0,
+     181.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.06,
+    "sd": 0.08,
+    "printedRange": [
+     1.9,
+     2.22
+    ]
+   },
+   "P": {
+    "mean": 3.91,
+    "sd": 0.19,
+    "printedRange": [
+     3.53,
+     4.29
+    ]
+   },
+   "TP": {
+    "mean": 5.1,
+    "sd": 0.26,
+    "printedRange": [
+     4.58,
+     5.62
+    ]
+   },
+   "TG": {
+    "mean": 115.0,
+    "sd": 5.0,
+    "printedRange": [
+     105.0,
+     125.0
+    ]
+   },
+   "UA": {
+    "mean": 5.34,
+    "sd": 0.24,
+    "printedRange": [
+     4.86,
+     5.82
+    ]
+   },
+   "BUN": {
+    "mean": 19.1,
+    "sd": 1.4,
+    "printedRange": [
+     16.3,
+     21.9
+    ]
+   },
+   "LIP": {
+    "mean": 45.5,
+    "sd": 3.1,
+    "printedRange": [
+     39.3,
+     51.7
+    ]
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": {
+    "mean": 107.0,
+    "sd": 12.0,
+    "printedRange": [
+     83.0,
+     131.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 122.0,
+    "sd": 4.0,
+    "printedRange": [
+     114.0,
+     130.0
+    ]
+   },
+   "K": {
+    "mean": 3.86,
+    "sd": 0.13,
+    "printedRange": [
+     3.6,
+     4.12
+    ]
+   },
+   "Cl": {
+    "mean": 90.2,
+    "sd": 3.1,
+    "printedRange": [
+     84.0,
+     96.4
+    ]
+   }
+  },
+  "BS-120": {
+   "ALB": {
+    "mean": 3.14,
+    "sd": 0.16,
+    "printedRange": [
+     2.82,
+     3.46
+    ]
+   },
+   "ALP": {
+    "mean": 84.8,
+    "sd": 4.6,
+    "printedRange": [
+     75.6,
+     94.0
+    ]
+   },
+   "ALT": {
+    "mean": 58.9,
+    "sd": 3.0,
+    "printedRange": [
+     52.9,
+     64.9
+    ]
+   },
+   "AMY": {
+    "mean": 84.2,
+    "sd": 4.2,
+    "printedRange": [
+     75.8,
+     92.6
+    ]
+   },
+   "AST": {
+    "mean": 46.3,
+    "sd": 2.4,
+    "printedRange": [
+     41.5,
+     51.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.66,
+    "sd": 0.05,
+    "printedRange": [
+     0.56,
+     0.76
+    ]
+   },
+   "TBIL": {
+    "mean": 1.05,
+    "sd": 0.08,
+    "printedRange": [
+     0.89,
+     1.21
+    ]
+   },
+   "Ca": {
+    "mean": 8.86,
+    "sd": 0.32,
+    "printedRange": [
+     8.22,
+     9.5
+    ]
+   },
+   "CHOL": {
+    "mean": 101.0,
+    "sd": 5.0,
+    "printedRange": [
+     91.0,
+     111.0
+    ]
+   },
+   "HDL-C": {
+    "mean": 32.9,
+    "sd": 2.4,
+    "printedRange": [
+     28.1,
+     37.7
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 37.8,
+    "sd": 2.5,
+    "printedRange": [
+     32.8,
+     42.8
+    ]
+   },
+   "LDL-C": {
+    "mean": 59.1,
+    "sd": 4.3,
+    "printedRange": [
+     50.5,
+     67.7
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 65.0,
+    "sd": 5.0,
+    "printedRange": [
+     55.0,
+     75.0
+    ]
+   },
+   "CK": {
+    "mean": 150.0,
+    "sd": 7.0,
+    "printedRange": [
+     136.0,
+     164.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 45.8,
+    "sd": 3.5,
+    "printedRange": [
+     38.8,
+     52.8
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "ApoB": {
+    "mean": 45.4,
+    "sd": 3.7,
+    "printedRange": [
+     38.0,
+     52.8
+    ]
+   },
+   "CRP II": {
+    "mean": 0.54,
+    "sd": 0.05,
+    "printedRange": [
+     0.44,
+     0.64
+    ]
+   },
+   "LDH": {
+    "mean": 165.0,
+    "sd": 8.0,
+    "printedRange": [
+     149.0,
+     181.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.04,
+    "sd": 0.09,
+    "printedRange": [
+     1.86,
+     2.22
+    ]
+   },
+   "P": {
+    "mean": 3.78,
+    "sd": 0.19,
+    "printedRange": [
+     3.4,
+     4.16
+    ]
+   },
+   "TP": {
+    "mean": 5.14,
+    "sd": 0.26,
+    "printedRange": [
+     4.62,
+     5.66
+    ]
+   },
+   "TG": {
+    "mean": 116.0,
+    "sd": 5.0,
+    "printedRange": [
+     106.0,
+     126.0
+    ]
+   },
+   "UA": {
+    "mean": 5.29,
+    "sd": 0.24,
+    "printedRange": [
+     4.81,
+     5.77
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 1.4,
+    "printedRange": [
+     16.4,
+     22.1
+    ],
+    "note": "인쇄된 범위가 평균±2SD와 다름"
+   },
+   "LIP": {
+    "mean": 46.9,
+    "sd": 3.2,
+    "printedRange": [
+     40.5,
+     53.3
+    ],
+    "note": "평균·SD를 인쇄된 범위에서 역산"
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": null,
+   "HS-CRP": null,
+   "Na": {
+    "mean": 125.0,
+    "sd": 4.0,
+    "printedRange": [
+     117.0,
+     133.0
+    ]
+   },
+   "K": {
+    "mean": 3.72,
+    "sd": 0.13,
+    "printedRange": [
+     3.46,
+     3.98
+    ]
+   },
+   "Cl": {
+    "mean": 89.4,
+    "sd": 3.0,
+    "printedRange": [
+     83.4,
+     95.4
+    ]
+   }
+  },
+  "BS-200/330": {
+   "ALB": {
+    "mean": 3.13,
+    "sd": 0.16,
+    "printedRange": [
+     2.81,
+     3.45
+    ]
+   },
+   "ALP": {
+    "mean": 82.4,
+    "sd": 4.6,
+    "printedRange": [
+     73.2,
+     91.6
+    ]
+   },
+   "ALT": {
+    "mean": 58.9,
+    "sd": 3.0,
+    "printedRange": [
+     52.9,
+     64.9
+    ]
+   },
+   "AMY": {
+    "mean": 84.2,
+    "sd": 4.2,
+    "printedRange": [
+     75.8,
+     92.6
+    ]
+   },
+   "AST": {
+    "mean": 46.3,
+    "sd": 2.4,
+    "printedRange": [
+     41.5,
+     51.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.66,
+    "sd": 0.05,
+    "printedRange": [
+     0.56,
+     0.76
+    ]
+   },
+   "TBIL": {
+    "mean": 1.05,
+    "sd": 0.08,
+    "printedRange": [
+     0.89,
+     1.21
+    ]
+   },
+   "Ca": {
+    "mean": 8.98,
+    "sd": 0.32,
+    "printedRange": [
+     8.34,
+     9.62
+    ]
+   },
+   "CHOL": {
+    "mean": 101.0,
+    "sd": 5.0,
+    "printedRange": [
+     91.0,
+     111.0
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.7,
+    "sd": 2.4,
+    "printedRange": [
+     28.9,
+     38.5
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.8,
+    "sd": 2.5,
+    "printedRange": [
+     33.8,
+     43.8
+    ]
+   },
+   "LDL-C": {
+    "mean": 60.7,
+    "sd": 4.3,
+    "printedRange": [
+     52.1,
+     69.3
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 66.8,
+    "sd": 5.0,
+    "printedRange": [
+     56.8,
+     76.8
+    ]
+   },
+   "CK": {
+    "mean": 150.0,
+    "sd": 7.0,
+    "printedRange": [
+     136.0,
+     164.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 45.8,
+    "sd": 3.5,
+    "printedRange": [
+     38.8,
+     52.8
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 103.0,
+    "sd": 5.0,
+    "printedRange": [
+     93.0,
+     113.0
+    ]
+   },
+   "GGT": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "ApoB": {
+    "mean": 45.4,
+    "sd": 3.7,
+    "printedRange": [
+     38.0,
+     52.8
+    ]
+   },
+   "CRP II": {
+    "mean": 0.61,
+    "sd": 0.06,
+    "printedRange": [
+     0.49,
+     0.73
+    ]
+   },
+   "LDH": {
+    "mean": 163.0,
+    "sd": 8.0,
+    "printedRange": [
+     147.0,
+     179.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.04,
+    "sd": 0.09,
+    "printedRange": [
+     1.86,
+     2.22
+    ]
+   },
+   "P": {
+    "mean": 3.75,
+    "sd": 0.19,
+    "printedRange": [
+     3.37,
+     4.13
+    ]
+   },
+   "TP": {
+    "mean": 5.16,
+    "sd": 0.26,
+    "printedRange": [
+     4.64,
+     5.68
+    ]
+   },
+   "TG": {
+    "mean": 116.0,
+    "sd": 5.0,
+    "printedRange": [
+     106.0,
+     126.0
+    ]
+   },
+   "UA": {
+    "mean": 5.16,
+    "sd": 0.24,
+    "printedRange": [
+     4.68,
+     5.64
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 1.4,
+    "printedRange": [
+     16.5,
+     22.1
+    ]
+   },
+   "LIP": {
+    "mean": 46.9,
+    "sd": 3.2,
+    "printedRange": [
+     40.5,
+     53.3
+    ]
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": null,
+   "HS-CRP": null,
+   "Na": {
+    "mean": 125.0,
+    "sd": 4.0,
+    "printedRange": [
+     117.0,
+     133.0
+    ]
+   },
+   "K": {
+    "mean": 3.72,
+    "sd": 0.13,
+    "printedRange": [
+     3.46,
+     3.98
+    ]
+   },
+   "Cl": {
+    "mean": 89.4,
+    "sd": 3.0,
+    "printedRange": [
+     83.4,
+     95.4
+    ]
+   }
+  },
+  "BS-200E": {
+   "ALB": {
+    "mean": 3.25,
+    "sd": 0.16,
+    "printedRange": [
+     2.93,
+     3.57
+    ]
+   },
+   "ALP": {
+    "mean": 86.2,
+    "sd": 4.6,
+    "printedRange": [
+     77.0,
+     95.4
+    ]
+   },
+   "ALT": {
+    "mean": 60.8,
+    "sd": 3.0,
+    "printedRange": [
+     54.8,
+     66.8
+    ]
+   },
+   "AMY": {
+    "mean": 82.5,
+    "sd": 4.1,
+    "printedRange": [
+     74.3,
+     90.7
+    ]
+   },
+   "AST": {
+    "mean": 45.4,
+    "sd": 2.4,
+    "printedRange": [
+     40.6,
+     50.2
+    ]
+   },
+   "DBIL": {
+    "mean": 0.68,
+    "sd": 0.05,
+    "printedRange": [
+     0.58,
+     0.78
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.86,
+    "sd": 0.32,
+    "printedRange": [
+     8.22,
+     9.5
+    ]
+   },
+   "CHOL": {
+    "mean": 99.0,
+    "sd": 4.6,
+    "printedRange": [
+     89.8,
+     108.2
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.0,
+    "sd": 2.4,
+    "printedRange": [
+     28.2,
+     37.8
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.0,
+    "sd": 2.5,
+    "printedRange": [
+     33.0,
+     43.0
+    ]
+   },
+   "LDL-C": {
+    "mean": 58.8,
+    "sd": 4.3,
+    "printedRange": [
+     50.2,
+     67.4
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 64.7,
+    "sd": 5.0,
+    "printedRange": [
+     54.7,
+     74.7
+    ]
+   },
+   "CK": {
+    "mean": 149.0,
+    "sd": 7.0,
+    "printedRange": [
+     135.0,
+     163.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 46.4,
+    "sd": 3.5,
+    "printedRange": [
+     39.4,
+     53.4
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 101.0,
+    "sd": 5.0,
+    "printedRange": [
+     91.0,
+     111.0
+    ]
+   },
+   "GGT": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "ApoB": {
+    "mean": 48.0,
+    "sd": 3.7,
+    "printedRange": [
+     40.6,
+     55.4
+    ]
+   },
+   "CRP II": {
+    "mean": 0.64,
+    "sd": 0.06,
+    "printedRange": [
+     0.52,
+     0.76
+    ]
+   },
+   "LDH": {
+    "mean": 165.0,
+    "sd": 8.0,
+    "printedRange": [
+     149.0,
+     181.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.06,
+    "sd": 0.09,
+    "printedRange": [
+     1.88,
+     2.24
+    ]
+   },
+   "P": {
+    "mean": 3.88,
+    "sd": 0.19,
+    "printedRange": [
+     3.5,
+     4.26
+    ]
+   },
+   "TP": {
+    "mean": 5.19,
+    "sd": 0.26,
+    "printedRange": [
+     4.67,
+     5.71
+    ]
+   },
+   "TG": {
+    "mean": 114.0,
+    "sd": 5.0,
+    "printedRange": [
+     104.0,
+     124.0
+    ]
+   },
+   "UA": {
+    "mean": 5.26,
+    "sd": 0.24,
+    "printedRange": [
+     4.78,
+     5.74
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 1.4,
+    "printedRange": [
+     16.5,
+     22.2
+    ],
+    "note": "인쇄된 범위가 평균±2SD와 다름"
+   },
+   "LIP": {
+    "mean": 44.8,
+    "sd": 3.2,
+    "printedRange": [
+     38.4,
+     51.2
+    ]
+   },
+   "Fe": {
+    "mean": 108.0,
+    "sd": 7.0,
+    "printedRange": [
+     94.0,
+     122.0
+    ]
+   },
+   "ASO": {
+    "mean": 110.0,
+    "sd": 12.0,
+    "printedRange": [
+     86.0,
+     134.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.69,
+    "sd": 0.07,
+    "printedRange": [
+     0.55,
+     0.83
+    ]
+   },
+   "Na": {
+    "mean": 125.0,
+    "sd": 4.0,
+    "printedRange": [
+     117.0,
+     133.0
+    ]
+   },
+   "K": {
+    "mean": 3.72,
+    "sd": 0.13,
+    "printedRange": [
+     3.46,
+     3.98
+    ]
+   },
+   "Cl": {
+    "mean": 89.4,
+    "sd": 3.0,
+    "printedRange": [
+     83.4,
+     95.4
+    ]
+   }
+  },
+  "BS-240": {
+   "ALB": {
+    "mean": 3.08,
+    "sd": 0.16,
+    "printedRange": [
+     2.76,
+     3.4
+    ]
+   },
+   "ALP": {
+    "mean": 82.4,
+    "sd": 4.4,
+    "printedRange": [
+     73.6,
+     91.2
+    ]
+   },
+   "ALT": {
+    "mean": 58.9,
+    "sd": 3.0,
+    "printedRange": [
+     52.9,
+     64.9
+    ]
+   },
+   "AMY": {
+    "mean": 84.2,
+    "sd": 4.2,
+    "printedRange": [
+     75.8,
+     92.6
+    ]
+   },
+   "AST": {
+    "mean": 46.3,
+    "sd": 2.4,
+    "printedRange": [
+     41.5,
+     51.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.68,
+    "sd": 0.05,
+    "printedRange": [
+     0.58,
+     0.78
+    ]
+   },
+   "TBIL": {
+    "mean": 1.05,
+    "sd": 0.08,
+    "printedRange": [
+     0.89,
+     1.21
+    ]
+   },
+   "Ca": {
+    "mean": 8.82,
+    "sd": 0.32,
+    "printedRange": [
+     8.18,
+     9.46
+    ]
+   },
+   "CHOL": {
+    "mean": 101.0,
+    "sd": 5.0,
+    "printedRange": [
+     91.0,
+     111.0
+    ]
+   },
+   "HDL-C": {
+    "mean": 32.9,
+    "sd": 2.4,
+    "printedRange": [
+     28.1,
+     37.7
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 37.8,
+    "sd": 2.5,
+    "printedRange": [
+     32.8,
+     42.8
+    ]
+   },
+   "LDL-C": {
+    "mean": 59.1,
+    "sd": 4.3,
+    "printedRange": [
+     50.5,
+     67.7
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 65.0,
+    "sd": 5.0,
+    "printedRange": [
+     55.0,
+     75.0
+    ]
+   },
+   "CK": {
+    "mean": 150.0,
+    "sd": 7.0,
+    "printedRange": [
+     136.0,
+     164.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 45.8,
+    "sd": 3.5,
+    "printedRange": [
+     38.8,
+     52.8
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 103.0,
+    "sd": 5.0,
+    "printedRange": [
+     93.0,
+     113.0
+    ]
+   },
+   "GGT": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "ApoB": {
+    "mean": 45.4,
+    "sd": 3.7,
+    "printedRange": [
+     38.0,
+     52.8
+    ]
+   },
+   "CRP II": {
+    "mean": 0.64,
+    "sd": 0.06,
+    "printedRange": [
+     0.52,
+     0.76
+    ]
+   },
+   "LDH": {
+    "mean": 165.0,
+    "sd": 8.0,
+    "printedRange": [
+     149.0,
+     181.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.04,
+    "sd": 0.09,
+    "printedRange": [
+     1.86,
+     2.22
+    ]
+   },
+   "P": {
+    "mean": 3.78,
+    "sd": 0.19,
+    "printedRange": [
+     3.4,
+     4.16
+    ]
+   },
+   "TP": {
+    "mean": 5.16,
+    "sd": 0.26,
+    "printedRange": [
+     4.64,
+     5.68
+    ]
+   },
+   "TG": {
+    "mean": 116.0,
+    "sd": 5.0,
+    "printedRange": [
+     106.0,
+     126.0
+    ]
+   },
+   "UA": {
+    "mean": 5.29,
+    "sd": 0.24,
+    "printedRange": [
+     4.81,
+     5.77
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 1.4,
+    "printedRange": [
+     16.5,
+     22.1
+    ]
+   },
+   "LIP": {
+    "mean": 46.9,
+    "sd": 3.2,
+    "printedRange": [
+     40.5,
+     53.3
+    ]
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": {
+    "mean": 114.0,
+    "sd": 12.0,
+    "printedRange": [
+     90.0,
+     138.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.07,
+    "printedRange": [
+     0.52,
+     0.8
+    ]
+   },
+   "Na": {
+    "mean": 125.0,
+    "sd": 4.0,
+    "printedRange": [
+     117.0,
+     133.0
+    ]
+   },
+   "K": {
+    "mean": 3.72,
+    "sd": 0.12,
+    "printedRange": [
+     3.48,
+     3.96
+    ]
+   },
+   "Cl": {
+    "mean": 89.4,
+    "sd": 3.0,
+    "printedRange": [
+     83.4,
+     95.4
+    ]
+   }
+  },
+  "BS-240pro": {
+   "ALB": {
+    "mean": 3.19,
+    "sd": 0.16,
+    "printedRange": [
+     2.87,
+     3.51
+    ]
+   },
+   "ALP": {
+    "mean": 86.5,
+    "sd": 4.7,
+    "printedRange": [
+     77.1,
+     95.9
+    ]
+   },
+   "ALT": {
+    "mean": 60.0,
+    "sd": 3.0,
+    "printedRange": [
+     54.0,
+     66.0
+    ]
+   },
+   "AMY": {
+    "mean": 82.9,
+    "sd": 4.2,
+    "printedRange": [
+     74.5,
+     91.3
+    ]
+   },
+   "AST": {
+    "mean": 47.1,
+    "sd": 2.4,
+    "printedRange": [
+     42.3,
+     51.9
+    ]
+   },
+   "DBIL": {
+    "mean": 0.66,
+    "sd": 0.05,
+    "printedRange": [
+     0.56,
+     0.76
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.7,
+    "sd": 0.32,
+    "printedRange": [
+     8.06,
+     9.34
+    ]
+   },
+   "CHOL": {
+    "mean": 99.7,
+    "sd": 4.6,
+    "printedRange": [
+     90.5,
+     108.9
+    ]
+   },
+   "HDL-C": {
+    "mean": 32.3,
+    "sd": 2.4,
+    "printedRange": [
+     27.5,
+     37.1
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 37.1,
+    "sd": 2.4,
+    "printedRange": [
+     32.3,
+     41.9
+    ]
+   },
+   "LDL-C": {
+    "mean": 59.1,
+    "sd": 4.3,
+    "printedRange": [
+     50.5,
+     67.7
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 65.0,
+    "sd": 5.0,
+    "printedRange": [
+     55.0,
+     75.0
+    ]
+   },
+   "CK": {
+    "mean": 149.0,
+    "sd": 7.0,
+    "printedRange": [
+     135.0,
+     163.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 46.8,
+    "sd": 3.5,
+    "printedRange": [
+     39.8,
+     53.8
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.04,
+    "sd": 0.05,
+    "printedRange": [
+     0.94,
+     1.14
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.8,
+    "sd": 2.4,
+    "printedRange": [
+     43.0,
+     52.6
+    ]
+   },
+   "ApoB": {
+    "mean": 48.5,
+    "sd": 3.7,
+    "printedRange": [
+     41.1,
+     55.9
+    ]
+   },
+   "CRP II": {
+    "mean": 0.63,
+    "sd": 0.06,
+    "printedRange": [
+     0.51,
+     0.75
+    ]
+   },
+   "LDH": {
+    "mean": 167.0,
+    "sd": 8.0,
+    "printedRange": [
+     151.0,
+     183.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.03,
+    "sd": 0.09,
+    "printedRange": [
+     1.85,
+     2.21
+    ]
+   },
+   "P": {
+    "mean": 3.78,
+    "sd": 0.19,
+    "printedRange": [
+     3.4,
+     4.16
+    ]
+   },
+   "TP": {
+    "mean": 5.22,
+    "sd": 0.26,
+    "printedRange": [
+     4.7,
+     5.74
+    ]
+   },
+   "TG": {
+    "mean": 115.0,
+    "sd": 5.0,
+    "printedRange": [
+     105.0,
+     125.0
+    ]
+   },
+   "UA": {
+    "mean": 5.31,
+    "sd": 0.24,
+    "printedRange": [
+     4.83,
+     5.79
+    ]
+   },
+   "BUN": {
+    "mean": 19.1,
+    "sd": 1.4,
+    "printedRange": [
+     16.2,
+     22.0
+    ],
+    "note": "인쇄된 범위가 평균±2SD와 다름"
+   },
+   "LIP": {
+    "mean": 45.7,
+    "sd": 3.2,
+    "printedRange": [
+     39.3,
+     52.1
+    ]
+   },
+   "Fe": {
+    "mean": 109.0,
+    "sd": 7.0,
+    "printedRange": [
+     95.0,
+     123.0
+    ]
+   },
+   "ASO": {
+    "mean": 110.0,
+    "sd": 12.0,
+    "printedRange": [
+     86.0,
+     134.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 121.0,
+    "sd": 4.0,
+    "printedRange": [
+     113.0,
+     129.0
+    ]
+   },
+   "K": {
+    "mean": 3.61,
+    "sd": 0.12,
+    "printedRange": [
+     3.37,
+     3.85
+    ]
+   },
+   "Cl": {
+    "mean": 87.2,
+    "sd": 3.0,
+    "printedRange": [
+     81.2,
+     93.2
+    ]
+   }
+  },
+  "BS-300": {
+   "ALB": {
+    "mean": 3.15,
+    "sd": 0.16,
+    "printedRange": [
+     2.83,
+     3.47
+    ]
+   },
+   "ALP": {
+    "mean": 86.9,
+    "sd": 4.4,
+    "printedRange": [
+     78.1,
+     95.7
+    ]
+   },
+   "ALT": {
+    "mean": 59.6,
+    "sd": 3.0,
+    "printedRange": [
+     53.6,
+     65.6
+    ]
+   },
+   "AMY": {
+    "mean": 85.5,
+    "sd": 4.1,
+    "printedRange": [
+     77.3,
+     93.7
+    ]
+   },
+   "AST": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.67,
+    "sd": 0.05,
+    "printedRange": [
+     0.57,
+     0.77
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.86,
+    "sd": 0.32,
+    "printedRange": [
+     8.22,
+     9.5
+    ]
+   },
+   "CHOL": {
+    "mean": 101.0,
+    "sd": 5.0,
+    "printedRange": [
+     91.0,
+     111.0
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.6,
+    "sd": 2.4,
+    "printedRange": [
+     28.8,
+     38.4
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.6,
+    "sd": 2.4,
+    "printedRange": [
+     33.8,
+     43.4
+    ]
+   },
+   "LDL-C": {
+    "mean": 59.5,
+    "sd": 4.3,
+    "printedRange": [
+     50.9,
+     68.1
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 65.5,
+    "sd": 5.0,
+    "printedRange": [
+     55.5,
+     75.5
+    ]
+   },
+   "CK": {
+    "mean": 147.0,
+    "sd": 7.0,
+    "printedRange": [
+     133.0,
+     161.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 47.5,
+    "sd": 3.5,
+    "printedRange": [
+     40.5,
+     54.5
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.0,
+    "sd": 0.05,
+    "printedRange": [
+     0.9,
+     1.1
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.4,
+    "sd": 2.4,
+    "printedRange": [
+     42.6,
+     52.2
+    ]
+   },
+   "ApoB": {
+    "mean": 47.0,
+    "sd": 3.7,
+    "printedRange": [
+     39.6,
+     54.4
+    ]
+   },
+   "CRP II": {
+    "mean": 0.64,
+    "sd": 0.06,
+    "printedRange": [
+     0.52,
+     0.76
+    ]
+   },
+   "LDH": {
+    "mean": 166.0,
+    "sd": 8.0,
+    "printedRange": [
+     150.0,
+     182.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.05,
+    "sd": 0.09,
+    "printedRange": [
+     1.87,
+     2.23
+    ]
+   },
+   "P": {
+    "mean": 3.91,
+    "sd": 0.19,
+    "printedRange": [
+     3.53,
+     4.29
+    ]
+   },
+   "TP": {
+    "mean": 5.1,
+    "sd": 0.26,
+    "printedRange": [
+     4.58,
+     5.62
+    ]
+   },
+   "TG": {
+    "mean": 116.0,
+    "sd": 5.0,
+    "printedRange": [
+     106.0,
+     126.0
+    ]
+   },
+   "UA": {
+    "mean": 5.31,
+    "sd": 0.24,
+    "printedRange": [
+     4.83,
+     5.79
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 1.4,
+    "printedRange": [
+     16.5,
+     22.1
+    ]
+   },
+   "LIP": {
+    "mean": 45.5,
+    "sd": 3.2,
+    "printedRange": [
+     39.1,
+     51.9
+    ]
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": null,
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 125.0,
+    "sd": 4.0,
+    "printedRange": [
+     117.0,
+     133.0
+    ]
+   },
+   "K": {
+    "mean": 3.72,
+    "sd": 0.12,
+    "printedRange": [
+     3.48,
+     3.96
+    ]
+   },
+   "Cl": {
+    "mean": 89.4,
+    "sd": 3.0,
+    "printedRange": [
+     83.4,
+     95.4
+    ]
+   }
+  },
+  "BS-380/390": {
+   "ALB": {
+    "mean": 3.24,
+    "sd": 0.16,
+    "printedRange": [
+     2.92,
+     3.56
+    ]
+   },
+   "ALP": {
+    "mean": 86.9,
+    "sd": 4.4,
+    "printedRange": [
+     78.1,
+     95.7
+    ]
+   },
+   "ALT": {
+    "mean": 59.6,
+    "sd": 3.0,
+    "printedRange": [
+     53.6,
+     65.6
+    ]
+   },
+   "AMY": {
+    "mean": 83.9,
+    "sd": 4.2,
+    "printedRange": [
+     75.5,
+     92.3
+    ]
+   },
+   "AST": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.67,
+    "sd": 0.05,
+    "printedRange": [
+     0.57,
+     0.77
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 9.02,
+    "sd": 0.32,
+    "printedRange": [
+     8.38,
+     9.66
+    ]
+   },
+   "CHOL": {
+    "mean": 99.4,
+    "sd": 4.6,
+    "printedRange": [
+     90.2,
+     108.6
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.6,
+    "sd": 2.4,
+    "printedRange": [
+     28.8,
+     38.4
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.6,
+    "sd": 2.4,
+    "printedRange": [
+     33.8,
+     43.4
+    ]
+   },
+   "LDL-C": {
+    "mean": 60.7,
+    "sd": 4.3,
+    "printedRange": [
+     52.1,
+     69.3
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 66.8,
+    "sd": 5.0,
+    "printedRange": [
+     56.8,
+     76.8
+    ]
+   },
+   "CK": {
+    "mean": 147.0,
+    "sd": 7.0,
+    "printedRange": [
+     133.0,
+     161.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 47.5,
+    "sd": 3.5,
+    "printedRange": [
+     40.5,
+     54.5
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 104.0,
+    "sd": 5.0,
+    "printedRange": [
+     94.0,
+     114.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.4,
+    "sd": 2.4,
+    "printedRange": [
+     42.6,
+     52.2
+    ]
+   },
+   "ApoB": {
+    "mean": 47.0,
+    "sd": 3.7,
+    "printedRange": [
+     39.6,
+     54.4
+    ]
+   },
+   "CRP II": {
+    "mean": 0.63,
+    "sd": 0.06,
+    "printedRange": [
+     0.51,
+     0.75
+    ]
+   },
+   "LDH": {
+    "mean": 166.0,
+    "sd": 8.0,
+    "printedRange": [
+     150.0,
+     182.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.05,
+    "sd": 0.09,
+    "printedRange": [
+     1.87,
+     2.23
+    ]
+   },
+   "P": {
+    "mean": 3.91,
+    "sd": 0.19,
+    "printedRange": [
+     3.53,
+     4.29
+    ]
+   },
+   "TP": {
+    "mean": 5.1,
+    "sd": 0.26,
+    "printedRange": [
+     4.58,
+     5.62
+    ]
+   },
+   "TG": {
+    "mean": 116.0,
+    "sd": 5.0,
+    "printedRange": [
+     106.0,
+     126.0
+    ]
+   },
+   "UA": {
+    "mean": 5.31,
+    "sd": 0.24,
+    "printedRange": [
+     4.83,
+     5.79
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 1.4,
+    "printedRange": [
+     16.5,
+     22.1
+    ]
+   },
+   "LIP": {
+    "mean": 45.5,
+    "sd": 3.2,
+    "printedRange": [
+     39.1,
+     51.9
+    ]
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": {
+    "mean": 107.0,
+    "sd": 12.0,
+    "printedRange": [
+     83.0,
+     131.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 125.0,
+    "sd": 4.0,
+    "printedRange": [
+     117.0,
+     133.0
+    ]
+   },
+   "K": {
+    "mean": 3.73,
+    "sd": 0.12,
+    "printedRange": [
+     3.49,
+     3.97
+    ]
+   },
+   "Cl": {
+    "mean": 88.3,
+    "sd": 3.0,
+    "printedRange": [
+     82.3,
+     94.3
+    ]
+   }
+  },
+  "BS-400": {
+   "ALB": {
+    "mean": 3.14,
+    "sd": 0.16,
+    "printedRange": [
+     2.82,
+     3.46
+    ]
+   },
+   "ALP": {
+    "mean": 86.9,
+    "sd": 4.4,
+    "printedRange": [
+     78.1,
+     95.7
+    ]
+   },
+   "ALT": {
+    "mean": 59.6,
+    "sd": 3.0,
+    "printedRange": [
+     53.6,
+     65.6
+    ]
+   },
+   "AMY": {
+    "mean": 83.9,
+    "sd": 4.2,
+    "printedRange": [
+     75.5,
+     92.3
+    ]
+   },
+   "AST": {
+    "mean": 48.3,
+    "sd": 2.4,
+    "printedRange": [
+     43.5,
+     53.1
+    ]
+   },
+   "DBIL": {
+    "mean": 0.67,
+    "sd": 0.05,
+    "printedRange": [
+     0.57,
+     0.77
+    ]
+   },
+   "TBIL": {
+    "mean": 1.04,
+    "sd": 0.08,
+    "printedRange": [
+     0.88,
+     1.2
+    ]
+   },
+   "Ca": {
+    "mean": 8.9,
+    "sd": 0.32,
+    "printedRange": [
+     8.26,
+     9.54
+    ]
+   },
+   "CHOL": {
+    "mean": 99.4,
+    "sd": 4.6,
+    "printedRange": [
+     90.2,
+     108.6
+    ]
+   },
+   "HDL-C": {
+    "mean": 33.6,
+    "sd": 2.4,
+    "printedRange": [
+     28.8,
+     38.4
+    ]
+   },
+   "HDL-C-JT": {
+    "mean": 38.6,
+    "sd": 2.4,
+    "printedRange": [
+     33.8,
+     43.4
+    ]
+   },
+   "LDL-C": {
+    "mean": 59.5,
+    "sd": 7.0,
+    "printedRange": [
+     45.6,
+     73.5
+    ]
+   },
+   "LDL-C-JT": {
+    "mean": 65.5,
+    "sd": 5.0,
+    "printedRange": [
+     55.5,
+     75.5
+    ]
+   },
+   "CK": {
+    "mean": 147.0,
+    "sd": 7.0,
+    "printedRange": [
+     133.0,
+     161.0
+    ]
+   },
+   "CK-MB": {
+    "mean": 47.5,
+    "sd": 3.4,
+    "printedRange": [
+     40.7,
+     54.3
+    ]
+   },
+   "CREA-S": {
+    "mean": 1.06,
+    "sd": 0.05,
+    "printedRange": [
+     0.96,
+     1.16
+    ]
+   },
+   "GLU-G": {
+    "mean": 102.0,
+    "sd": 5.0,
+    "printedRange": [
+     92.0,
+     112.0
+    ]
+   },
+   "GGT": {
+    "mean": 47.4,
+    "sd": 2.4,
+    "printedRange": [
+     42.6,
+     52.2
+    ]
+   },
+   "ApoB": {
+    "mean": 47.0,
+    "sd": 3.7,
+    "printedRange": [
+     39.6,
+     54.4
+    ]
+   },
+   "CRP II": {
+    "mean": 0.58,
+    "sd": 0.06,
+    "printedRange": [
+     0.46,
+     0.7
+    ]
+   },
+   "LDH": {
+    "mean": 166.0,
+    "sd": 8.0,
+    "printedRange": [
+     150.0,
+     182.0
+    ]
+   },
+   "Mg": {
+    "mean": 2.05,
+    "sd": 0.09,
+    "printedRange": [
+     1.87,
+     2.23
+    ]
+   },
+   "P": {
+    "mean": 3.91,
+    "sd": 0.19,
+    "printedRange": [
+     3.53,
+     4.29
+    ]
+   },
+   "TP": {
+    "mean": 5.14,
+    "sd": 0.26,
+    "printedRange": [
+     4.62,
+     5.66
+    ]
+   },
+   "TG": {
+    "mean": 116.0,
+    "sd": 5.0,
+    "printedRange": [
+     106.0,
+     126.0
+    ]
+   },
+   "UA": {
+    "mean": 5.31,
+    "sd": 0.24,
+    "printedRange": [
+     4.83,
+     5.79
+    ]
+   },
+   "BUN": {
+    "mean": 19.3,
+    "sd": 1.4,
+    "printedRange": [
+     16.5,
+     22.1
+    ]
+   },
+   "LIP": {
+    "mean": 45.5,
+    "sd": 3.2,
+    "printedRange": [
+     39.1,
+     51.9
+    ]
+   },
+   "Fe": {
+    "mean": 107.0,
+    "sd": 7.0,
+    "printedRange": [
+     93.0,
+     121.0
+    ]
+   },
+   "ASO": {
+    "mean": 107.0,
+    "sd": 12.0,
+    "printedRange": [
+     83.0,
+     131.0
+    ]
+   },
+   "HS-CRP": {
+    "mean": 0.66,
+    "sd": 0.06,
+    "printedRange": [
+     0.54,
+     0.78
+    ]
+   },
+   "Na": {
+    "mean": 125.0,
+    "sd": 4.0,
+    "printedRange": [
+     117.0,
+     133.0
+    ]
+   },
+   "K": {
+    "mean": 3.72,
+    "sd": 0.12,
+    "printedRange": [
+     3.48,
+     3.96
+    ]
+   },
+   "Cl": {
+    "mean": 89.4,
+    "sd": 3.0,
+    "printedRange": [
+     83.4,
+     95.4
+    ]
+   }
+  }
+ }
+}
