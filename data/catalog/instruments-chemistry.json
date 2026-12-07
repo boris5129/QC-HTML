@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "category": "chemistry",
+ "note": "modelGroup = 피어그룹 비교 단위(제조사 Value Sheet의 열). 목표값 출처가 없는 장비는 targetSource=null(자료 없음)",
+ "manufacturers": [
+  {"id": "mindray", "name": "Mindray", "models": [
+   {"model": "BS-120", "modelGroup": "BS-120"},
+   {"model": "BS-200", "modelGroup": "BS-200/330"}, {"model": "BS-330", "modelGroup": "BS-200/330"},
+   {"model": "BS-200E", "modelGroup": "BS-200E"},
+   {"model": "BS-240", "modelGroup": "BS-240"}, {"model": "BS-240pro", "modelGroup": "BS-240pro"},
+   {"model": "BS-300", "modelGroup": "BS-300"},
+   {"model": "BS-380", "modelGroup": "BS-380/390"}, {"model": "BS-390", "modelGroup": "BS-380/390"},
+   {"model": "BS-400", "modelGroup": "BS-400"}, {"model": "BS-430", "modelGroup": "BS-430"},
+   {"model": "BS-480", "modelGroup": "BS-480/490"}, {"model": "BS-490", "modelGroup": "BS-480/490"},
+   {"model": "BS-600M", "modelGroup": "BS-600M"}, {"model": "BS-620M", "modelGroup": "BS-620M"},
+   {"model": "BS-800", "modelGroup": "BS-800/800M"}, {"model": "BS-800M", "modelGroup": "BS-800/800M"},
+   {"model": "BS-1000M", "modelGroup": "BS-1000M"}
+  ], "targetSource": "ClinChem Multi Control Value Sheet (사용자 제공)"},
+  {"id": "roche", "name": "Roche", "models": [
+   {"model": "cobas c 303", "modelGroup": "cobas c 303"}, {"model": "cobas c 311", "modelGroup": "cobas c 311"},
+   {"model": "cobas c 501", "modelGroup": "cobas c 501"}, {"model": "cobas c 503", "modelGroup": "cobas c 503"},
+   {"model": "cobas c 702", "modelGroup": "cobas c 702"}], "targetSource": null},
+  {"id": "beckman", "name": "Beckman Coulter", "models": [
+   {"model": "AU480", "modelGroup": "AU480"}, {"model": "AU680", "modelGroup": "AU680"},
+   {"model": "AU5800", "modelGroup": "AU5800"}, {"model": "DxC 700 AU", "modelGroup": "DxC 700 AU"}], "targetSource": null},
+  {"id": "siemens", "name": "Siemens Healthineers", "models": [
+   {"model": "Atellica CH 930", "modelGroup": "Atellica CH 930"}, {"model": "Dimension EXL 200", "modelGroup": "Dimension EXL 200"}], "targetSource": null},
+  {"id": "abbott", "name": "Abbott", "models": [
+   {"model": "ARCHITECT c4000", "modelGroup": "ARCHITECT c4000"}, {"model": "ARCHITECT c8000", "modelGroup": "ARCHITECT c8000"},
+   {"model": "ARCHITECT c16000", "modelGroup": "ARCHITECT c16000"}, {"model": "Alinity c", "modelGroup": "Alinity c"}], "targetSource": null},
+  {"id": "hitachi", "name": "Hitachi", "models": [
+   {"model": "7180", "modelGroup": "7180"}, {"model": "LABOSPECT 008 α", "modelGroup": "LABOSPECT 008 α"}], "targetSource": null}
+ ]
+}

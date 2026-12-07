@@ -86,3 +86,18 @@
 
 - L2 · BS-430 · LIP: 평균 94.8, SD 6.4
 - L1 · BS-120 · LIP: 평균 46.9, SD 3.2
+
+## 다른 생화학 장비 목표값 검색 결과 (2026-12-07)
+
+원칙: 공식 공개 자료만 사용, 없으면 "자료 없음"으로 두고 업로드 기능으로 채움.
+
+| 장비 | 주로 쓰는 QC 물질 | 결과 |
+|---|---|---|
+| Roche cobas c | PreciControl ClinChem Multi | 자료 없음 (lot별 값은 Roche 고객 포털 로그인 필요) |
+| Beckman Coulter AU / DxC AU | Control Serum (ODC0003/0004) | 자료 없음 (공개된 것은 사용설명서·캘리브레이터 값만) |
+| Abbott ARCHITECT / Alinity c | Multichem (Technopath) | 자료 없음 (값 시트 로그인 필요) |
+| Siemens Atellica / Dimension | 제3자 QC 주로 사용 | 자료 없음 |
+| Hitachi 7180 / LABOSPECT | 제3자 QC 주로 사용 | 자료 없음 |
+| 공통 제3자 QC | Bio-Rad Lyphochek, Randox Acusera | 자료 없음 (QCNet·Acusera 포털 로그인 필요, 공개본은 비공식 사본뿐) |
+
+장비 카탈로그(`data/catalog/instruments-chemistry.json`)에는 위 장비를 등록해 두고 목표값 출처를 비워 두었습니다.
