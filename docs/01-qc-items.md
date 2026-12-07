@@ -104,7 +104,7 @@
 
 장비 카탈로그(`data/catalog/instruments-chemistry.json`)에는 위 장비를 등록해 두고 목표값 출처를 비워 두었습니다.
 
-### 등록된 장비 모델 (2016년 이후 판매·사용 중인 생화학 장비, 10개 제조사 65개 모델)
+### 등록된 장비 모델 (2016년 이후 판매·사용 중인 생화학 장비, 11개 제조사 71개 모델)
 
 - Mindray: BS-120 ~ BS-1000M, BS-2000M, BS-2800M
 - Roche: cobas c 111, c 303(cobas pure), c 311, c 501, c 502, c 503(cobas pro), c 701, c 702, c 703(cobas pro)
@@ -116,4 +116,4 @@
 - Ortho: VITROS 4600, VITROS 5600, VITROS XT 7600
 - Randox: RX monaco, RX daytona+, RX imola, RX modena
 - Canon Medical: TBA-120FR, TBA-2000FR, TBA-FX8
-- 대광: 회사·모델 확인 전까지 보류 (검색으로 생화학 분석기 제품을 찾지 못함)
+- 대광 (Biotecnica BT 계열): BT 1500, BT 3000 plus, BT 3500, BT 4500, BT 15i, BT 35i

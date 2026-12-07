@@ -1,7 +1,7 @@
 {
  "version": 1,
  "category": "chemistry",
- "note": "modelGroup = 피어그룹 비교 단위(제조사 Value Sheet의 열). 목표값 출처가 없는 장비는 targetSource=null(자료 없음). 2016년 이후 판매·사용 중인 생화학 모델 기준. 대광은 제품 확인 후 추가 예정",
+ "note": "modelGroup = 피어그룹 비교 단위(제조사 Value Sheet의 열). 목표값 출처가 없는 장비는 targetSource=null(자료 없음). 2016년 이후 판매·사용 중인 생화학 모델 기준",
  "manufacturers": [
   {
    "id": "mindray",
@@ -329,6 +329,37 @@
     {
      "model": "TBA-FX8",
      "modelGroup": "TBA-FX8"
+    }
+   ],
+   "targetSource": null
+  },
+  {
+   "id": "daekwang",
+   "name": "대광 (Biotecnica BT 계열)",
+   "models": [
+    {
+     "model": "BT 1500",
+     "modelGroup": "BT 1500"
+    },
+    {
+     "model": "BT 3000 plus",
+     "modelGroup": "BT 3000 plus"
+    },
+    {
+     "model": "BT 3500",
+     "modelGroup": "BT 3500"
+    },
+    {
+     "model": "BT 4500",
+     "modelGroup": "BT 4500"
+    },
+    {
+     "model": "BT 15i",
+     "modelGroup": "BT 15i"
+    },
+    {
+     "model": "BT 35i",
+     "modelGroup": "BT 35i"
     }
    ],
    "targetSource": null
