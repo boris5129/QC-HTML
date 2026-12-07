@@ -10,6 +10,8 @@ import Compare from './pages/Compare.jsx';
 import MyStats from './pages/MyStats.jsx';
 import { AdminLots, HospitalLots } from './pages/Lots.jsx';
 import Report from './pages/Report.jsx';
+import AdminMetrics from './pages/AdminMetrics.jsx';
+import LotChange from './pages/LotChange.jsx';
 import Terms from './pages/Terms.jsx';
 import { DataProvider } from './data/DataContext.jsx';
 
@@ -49,12 +51,14 @@ function Header() {
             <>
               <a href="#/admin">가입 승인</a>
               <a href="#/admin/lots">목표값 · lot 관리</a>
+              <a href="#/admin/metrics">운영 지표</a>
             </>
           ) : (
             <>
               <a href="#/entry">QC 입력</a>
               <a href="#/compare">피어그룹 비교</a>
-              <a href="#/stats">기간 평균</a>
+              <a href="#/stats">기간 평균 · 추이</a>
+              <a href="#/lotchange">lot 교체 비교</a>
               <a href="#/report">보고서</a>
               <a href="#/instruments">내 장비 · 입력자</a>
               <a href="#/lots">QC lot 등록</a>
@@ -77,7 +81,8 @@ function Router() {
     if (route === '/signup') return <Signup />;
     return <Login />;
   }
-  if (session.role === 'admin') return route === '/admin/lots' ? <AdminLots /> : <AdminApprovals />;
+  if (session.role === 'admin') return route === '/admin/lots' ? <AdminLots /> : route === '/admin/metrics' ? <AdminMetrics /> : <AdminApprovals />;
+  if (route === '/lotchange') return <LotChange />;
   if (route === '/lots') return <HospitalLots />;
   if (route === '/report') return <Report />;
   if (route === '/entry') return <Entry />;
