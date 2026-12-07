@@ -98,6 +98,22 @@
 | Abbott ARCHITECT / Alinity c | Multichem (Technopath) | 자료 없음 (값 시트 로그인 필요) |
 | Siemens Atellica / Dimension | 제3자 QC 주로 사용 | 자료 없음 |
 | Hitachi 7180 / LABOSPECT | 제3자 QC 주로 사용 | 자료 없음 |
+| BioSystems A15·A25·BA200·BA400 | BioSystems Biochemistry Control | 자료 없음 |
+| Ortho VITROS / Randox RX / Canon TBA | 제조사 전용 또는 제3자 QC | 자료 없음 |
 | 공통 제3자 QC | Bio-Rad Lyphochek, Randox Acusera | 자료 없음 (QCNet·Acusera 포털 로그인 필요, 공개본은 비공식 사본뿐) |
 
 장비 카탈로그(`data/catalog/instruments-chemistry.json`)에는 위 장비를 등록해 두고 목표값 출처를 비워 두었습니다.
+
+### 등록된 장비 모델 (2016년 이후 판매·사용 중인 생화학 장비, 10개 제조사 65개 모델)
+
+- Mindray: BS-120 ~ BS-1000M, BS-2000M, BS-2800M
+- Roche: cobas c 111, c 303(cobas pure), c 311, c 501, c 502, c 503(cobas pro), c 701, c 702, c 703(cobas pro)
+- Beckman Coulter: AU480, AU680, AU5800, DxC 500 AU, DxC 700 AU
+- Siemens Healthineers: Atellica CI Analyzer, Atellica CH 930, ADVIA Chemistry XPT, ADVIA 1800, ADVIA 2400, Dimension EXL 200, Dimension EXL with LM
+- Abbott: ARCHITECT c4000·c8000·c16000, Alinity c
+- Hitachi: 7180, 3100, 3500, LABOSPECT 003, LST006(LABOSPECT 006), LABOSPECT 008 α
+- BioSystems: A15, A25, BA200, BA400
+- Ortho: VITROS 4600, VITROS 5600, VITROS XT 7600
+- Randox: RX monaco, RX daytona+, RX imola, RX modena
+- Canon Medical: TBA-120FR, TBA-2000FR, TBA-FX8
+- 대광: 회사·모델 확인 전까지 보류 (검색으로 생화학 분석기 제품을 찾지 못함)

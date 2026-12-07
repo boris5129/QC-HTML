@@ -74,8 +74,11 @@ export default function Entry() {
       if (e.reagentLot) r[e.analyteCode] = e.reagentLot;
       if (e.openedDays) o[k.split('|')[0]] = String(e.openedDays);
     }
-    setValues(v); setReagent(r); setOpened(o); setWarn(null); setSaved(''); setError('');
+    setValues(v); setReagent(r); setOpened(o);
   }, [existing, lastReagent]);
+
+  // 장비·날짜·lot을 바꿀 때만 안내 문구 초기화 (저장 직후 성공 문구는 유지)
+  useEffect(() => { setWarn(null); setSaved(''); setError(''); }, [instrumentId, date, JSON.stringify(lotSel)]);
 
   const target = (lv, code) => (ins ? targetFor(lotSel[lv], ins.modelGroup, code) : null);
   // 목표값 파일이 있는 lot이면 그 항목만, 목표값 파일이 없는 lot이면 전체 항목
