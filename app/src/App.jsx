@@ -10,6 +10,7 @@ import Compare from './pages/Compare.jsx';
 import MyStats from './pages/MyStats.jsx';
 import { AdminLots, HospitalLots } from './pages/Lots.jsx';
 import Report from './pages/Report.jsx';
+import Terms from './pages/Terms.jsx';
 import { DataProvider } from './data/DataContext.jsx';
 
 // 해시 라우팅: GitHub Pages와 로컬 파일(file://) 모두에서 새로고침해도 동작
@@ -71,6 +72,7 @@ function Router() {
   const route = useHashRoute();
   const { session } = useAuth();
 
+  if (route.startsWith('/terms')) return <Terms />;
   if (!session) {
     if (route === '/signup') return <Signup />;
     return <Login />;
@@ -96,6 +98,7 @@ export default function App() {
       </main>
       <footer className="app-footer no-print">
         외부정도관리를 대체하지 않는 내부정도관리 보조 도구입니다. 제조사·업체로부터 비용을 받지 않습니다.
+        <br /><a href="#/terms/tos">이용약관</a> · <a href="#/terms/privacy">개인정보 처리방침</a> · <a href="#/terms/consent">집계 데이터 이용 동의</a> <span className="muted">(초안)</span>
       </footer>
       </DataProvider>
     </AuthProvider>

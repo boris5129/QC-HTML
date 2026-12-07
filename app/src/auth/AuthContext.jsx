@@ -57,6 +57,7 @@ export function AuthProvider({ children }) {
       const h = hospitalOf(acc.hospitalId);
       if (!h || h.status === 'pending') return { ok: false, message: '가입 승인 대기 중입니다. 운영자 승인 후 이용할 수 있습니다.' };
       if (h.status === 'suspended') return { ok: false, message: '이용이 중지된 계정입니다. 운영자에게 문의해 주세요.' };
+      if (h.status === 'withdrawn') return { ok: false, message: '탈퇴한 기관입니다.' };
     }
     setSession({ loginId: acc.loginId, role: acc.role, hospitalId: acc.hospitalId, expiresAt: Date.now() + SESSION_HOURS * 3600e3 });
     return { ok: true };
@@ -64,8 +65,8 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => setSession(null), []);
 
-  const requestSignup = useCallback(({ loginId, password, name, sido, orgType, agreed }) => {
-    if (!agreed) return { ok: false, message: '약관과 집계 데이터 이용에 동의해야 가입 신청을 할 수 있습니다.' };
+  const requestSignup = useCallback(({ loginId, password, name, sido, orgType, agreedTerms, agreedData }) => {
+    if (!agreedTerms || !agreedData) return { ok: false, message: '필수 동의 항목(이용약관·개인정보 처리방침, 집계 데이터 이용·유료 전환 안내)에 모두 동의해야 가입 신청을 할 수 있습니다.' };
     if (!/^[a-z0-9_-]{4,20}$/.test(loginId)) return { ok: false, message: '아이디는 영문 소문자·숫자 4~20자로 입력해 주세요.' };
     if (password.length < 8) return { ok: false, message: '비밀번호는 8자 이상으로 입력해 주세요.' };
     if (!name.trim() || !sido || !orgType) return { ok: false, message: '기관명, 시·도, 기관 종류를 모두 입력해 주세요.' };
@@ -82,6 +83,14 @@ export function AuthProvider({ children }) {
     setDirectory((d) => ({ ...d, hospitals: d.hospitals.map((h) => (h.hospitalId === hospitalId ? { ...h, status } : h)) }));
   }, []);
 
+  // 탈퇴: 계정 삭제, 기관명 삭제(시·도·기관 종류만 남겨 익명 통계 유지)
+  const withdrawHospital = useCallback((hospitalId) => {
+    setDirectory((d) => ({
+      hospitals: d.hospitals.map((h) => (h.hospitalId === hospitalId ? { hospitalId, sido: h.sido, orgType: h.orgType, name: '탈퇴 기관', status: 'withdrawn', withdrawnAt: new Date().toISOString() } : h)),
+      accounts: d.accounts.filter((a) => a.hospitalId !== hospitalId),
+    }));
+  }, []);
+
   const resetDemo = useCallback(() => {
     localStorage.removeItem(STORE_KEY);
     setDirectory(loadDirectory());
@@ -92,8 +101,8 @@ export function AuthProvider({ children }) {
     session,
     hospital: session?.hospitalId ? hospitalOf(session.hospitalId) : null,
     hospitals: directory.hospitals,
-    login, logout, requestSignup, setHospitalStatus, resetDemo,
-  }), [session, directory, hospitalOf, login, logout, requestSignup, setHospitalStatus, resetDemo]);
+    login, logout, requestSignup, setHospitalStatus, withdrawHospital, resetDemo,
+  }), [session, directory, hospitalOf, login, logout, requestSignup, setHospitalStatus, withdrawHospital, resetDemo]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

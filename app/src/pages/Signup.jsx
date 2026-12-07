@@ -4,7 +4,7 @@ import { ORG_TYPES, SIDO } from '../auth/mockAccounts.js';
 
 export default function Signup() {
   const { requestSignup } = useAuth();
-  const [f, setF] = useState({ loginId: '', password: '', name: '', sido: '', orgType: '', agreed: false });
+  const [f, setF] = useState({ loginId: '', password: '', name: '', sido: '', orgType: '', agreedTerms: false, agreedData: false });
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
@@ -50,10 +50,14 @@ export default function Signup() {
           <label>비밀번호<input type="password" value={f.password} onChange={set('password')} placeholder="8자 이상" required /></label>
           <div className="span-2 agree-box">
             <label className="check">
-              <input type="checkbox" checked={f.agreed} onChange={set('agreed')} />
-              <span>이용약관, 개인정보 처리방침, 집계·통계 목적의 데이터 이용에 동의합니다.
-                <small className="muted"> (약관 본문은 8단계에서 작성 예정 · 변호사 검토 항목)</small></span>
+              <input type="checkbox" checked={f.agreedTerms} onChange={set('agreedTerms')} />
+              <span>[필수] <a href="#/terms/tos" target="_blank" rel="noreferrer">이용약관</a>과 <a href="#/terms/privacy" target="_blank" rel="noreferrer">개인정보 처리방침</a>에 동의합니다.</span>
             </label>
+            <label className="check">
+              <input type="checkbox" checked={f.agreedData} onChange={set('agreedData')} />
+              <span>[필수] <a href="#/terms/consent" target="_blank" rel="noreferrer">집계·통계 목적의 데이터 이용</a>에 동의하며, 1년 무료 이후 유료로 전환될 수 있음(30일 전 고지)을 확인했습니다.</span>
+            </label>
+            <small className="muted">약관은 변호사 검토 전 초안입니다.</small>
           </div>
           {error && <p className="form-error span-2" role="alert">{error}</p>}
           <div className="span-2 actions">

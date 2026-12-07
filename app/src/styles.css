@@ -245,3 +245,15 @@ td .badge { vertical-align: middle; }
   .lj-dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 @media (max-width: 720px) { .check-grid, .auto-checks { grid-template-columns: 1fr; } }
+
+/* 8단계: 약관 */
+.draft-note { background: #fffaf3; border: 1px solid #f9a95a; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+.doc-tabs { margin: 12px 0 16px; }
+.terms { line-height: 1.75; font-size: 15px; }
+.terms h1 { font-size: 22px; }
+.terms h2 { font-size: 17px; margin-top: 26px; }
+.terms blockquote { margin: 0 0 12px; padding: 8px 14px; background: var(--sky-50); border-left: 3px solid var(--sky-500); color: var(--muted); }
+.terms table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+.terms th, .terms td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.terms th { background: var(--sky-50); }
+.app-footer a { color: var(--muted); }

@@ -5,6 +5,7 @@ import { MIN_HOSPITALS, mean as avg, sd as stdev } from '../lib/stats.js';
 import { lotSlug } from '../import/formats.js';
 
 export const PROVISIONAL_MIN_DAYS = 5;
+export const RETENTION_YEARS = 3; // QC 입력값 보관 기간 (측정일 기준)
 
 // DB 없는 단계의 데이터 저장소.
 // - 샘플 입력값: 매번 고정 시드로 생성 (저장하지 않음, 용량 절약)
@@ -18,7 +19,7 @@ function load() {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s && Array.isArray(s.entries)) return s;
   } catch { /* 초기화 */ }
-  return { instruments: [], removedInstrumentIds: [], operators: [], removedOperatorIds: [], entries: [], qcLots: [], events: [], checklists: {} };
+  return { instruments: [], removedInstrumentIds: [], operators: [], removedOperatorIds: [], entries: [], qcLots: [], events: [], checklists: {}, deletedHospitalIds: [], withdrawnHospitalIds: [] };
 }
 
 // 하루 1건 규칙의 키: 같은 병원·날짜·장비 묶음·QC lot(레벨 포함)·항목
@@ -48,14 +49,18 @@ export function DataProvider({ children }) {
 
   const operators = useMemo(() => {
     const removed = new Set(state.removedOperatorIds);
-    return [...SAMPLE_OPERATORS, ...state.operators].filter((o) => !removed.has(o.operatorId));
-  }, [state.operators, state.removedOperatorIds]);
+    const gone = new Set([...(state.withdrawnHospitalIds || []), ...(state.deletedHospitalIds || [])]);
+    return [...SAMPLE_OPERATORS, ...state.operators].filter((o) => !removed.has(o.operatorId) && !gone.has(o.hospitalId));
+  }, [state.operators, state.removedOperatorIds, state.withdrawnHospitalIds, state.deletedHospitalIds]);
 
   const entries = useMemo(() => {
     const map = new Map(sampleEntries.map((e) => [entryKey(e), e]));
     for (const e of state.entries) map.set(entryKey(e), e);
-    return [...map.values()];
-  }, [sampleEntries, state.entries]);
+    const deleted = new Set(state.deletedHospitalIds || []);
+    const cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear() - RETENTION_YEARS);
+    const minDate = cutoff.toISOString().slice(0, 10);
+    return [...map.values()].filter((e) => !deleted.has(e.hospitalId) && e.date >= minDate);
+  }, [sampleEntries, state.entries, state.deletedHospitalIds]);
 
   // QC lot: 내장(제조사 자료) + 샘플 + 업로드. 같은 id면 업로드 쪽이 덮어씀
   const qcLots = useMemo(() => {
@@ -204,6 +209,21 @@ export function DataProvider({ children }) {
     setState((s) => ({ ...s, checklists: { ...(s.checklists || {}), [key]: { ...data, savedAt: new Date().toISOString() } } }));
   }, []);
 
+  // 탈퇴 기관: 입력자 정보 즉시 삭제(입력값은 익명 통계로 유지)
+  const markWithdrawn = useCallback((hospitalId) => {
+    setState((s) => ({ ...s, withdrawnHospitalIds: [...new Set([...(s.withdrawnHospitalIds || []), hospitalId])], operators: s.operators.filter((o) => o.hospitalId !== hospitalId) }));
+  }, []);
+
+  // 운영자 전용: 기관의 QC 입력값·체크리스트 삭제 (탈퇴 시 삭제 요청 처리)
+  const deleteHospitalData = useCallback((hospitalId) => {
+    setState((s) => ({
+      ...s,
+      deletedHospitalIds: [...new Set([...(s.deletedHospitalIds || []), hospitalId])],
+      entries: s.entries.filter((e) => e.hospitalId !== hospitalId),
+      checklists: Object.fromEntries(Object.entries(s.checklists || {}).filter(([k]) => !k.startsWith(`${hospitalId}|`))),
+    }));
+  }, []);
+
   const removeLot = useCallback((lotId) => {
     setState((s) => ({ ...s, qcLots: s.qcLots.filter((l) => l.id !== lotId) }));
   }, []);
@@ -214,9 +234,9 @@ export function DataProvider({ children }) {
   }, []);
 
   const value = useMemo(() => ({
-    instruments, operators, entries, qcLots, lotById, events: state.events, checklists: state.checklists || {}, saveChecklist, targetFor, provisionalList,
+    instruments, operators, entries, qcLots, lotById, events: state.events, checklists: state.checklists || {}, saveChecklist, markWithdrawn, deleteHospitalData, deletedHospitalIds: state.deletedHospitalIds || [], targetFor, provisionalList,
     upsertInstrument, removeInstrument, addOperator, removeOperator, saveEntries, registerLots, registerBareLot, approveLot, approveAggregate, removeLot, logEvent, resetData,
-  }), [instruments, operators, entries, qcLots, lotById, state.events, state.checklists, saveChecklist, targetFor, provisionalList, upsertInstrument, removeInstrument, addOperator, removeOperator, saveEntries, registerLots, registerBareLot, approveLot, approveAggregate, removeLot, logEvent, resetData]);
+  }), [instruments, operators, entries, qcLots, lotById, state.events, state.checklists, saveChecklist, markWithdrawn, deleteHospitalData, state.deletedHospitalIds, targetFor, provisionalList, upsertInstrument, removeInstrument, addOperator, removeOperator, saveEntries, registerLots, registerBareLot, approveLot, approveAggregate, removeLot, logEvent, resetData]);
 
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
 }
