@@ -4,7 +4,7 @@ import { ORG_TYPES, SIDO } from '../auth/mockAccounts.js';
 
 export default function Signup() {
   const { requestSignup } = useAuth();
-  const [f, setF] = useState({ loginId: '', password: '', name: '', sido: '', orgType: '', agreedTerms: false, agreedData: false });
+  const [f, setF] = useState({ loginId: '', password: '', name: '', sido: '', orgType: '', contactEmail: '', agreedTerms: false, agreedData: false });
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
@@ -45,6 +45,9 @@ export default function Signup() {
               <option value="">선택</option>
               {ORG_TYPES.map((s) => <option key={s}>{s}</option>)}
             </select>
+          </label>
+          <label className="span-2">담당자 업무용 이메일
+            <input type="email" value={f.contactEmail} onChange={set('contactEmail')} placeholder="가입 승인, 유료 전환 등 서비스 고지에만 사용" required />
           </label>
           <label>아이디<input value={f.loginId} onChange={set('loginId')} placeholder="영문 소문자·숫자 4~20자" required /></label>
           <label>비밀번호<input type="password" value={f.password} onChange={set('password')} placeholder="8자 이상" required /></label>

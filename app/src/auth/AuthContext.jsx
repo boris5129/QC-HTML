@@ -65,15 +65,16 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => setSession(null), []);
 
-  const requestSignup = useCallback(({ loginId, password, name, sido, orgType, agreedTerms, agreedData }) => {
+  const requestSignup = useCallback(({ loginId, password, name, sido, orgType, contactEmail, agreedTerms, agreedData }) => {
     if (!agreedTerms || !agreedData) return { ok: false, message: '필수 동의 항목(이용약관·개인정보 처리방침, 집계 데이터 이용·유료 전환 안내)에 모두 동의해야 가입 신청을 할 수 있습니다.' };
     if (!/^[a-z0-9_-]{4,20}$/.test(loginId)) return { ok: false, message: '아이디는 영문 소문자·숫자 4~20자로 입력해 주세요.' };
     if (password.length < 8) return { ok: false, message: '비밀번호는 8자 이상으로 입력해 주세요.' };
     if (!name.trim() || !sido || !orgType) return { ok: false, message: '기관명, 시·도, 기관 종류를 모두 입력해 주세요.' };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail || '')) return { ok: false, message: '담당자 업무용 이메일을 올바르게 입력해 주세요.' };
     if (directory.accounts.some((a) => a.loginId === loginId)) return { ok: false, message: '이미 사용 중인 아이디입니다.' };
     const hospitalId = `H${String(directory.hospitals.length + 1).padStart(3, '0')}-${Date.now().toString(36)}`;
     setDirectory((d) => ({
-      hospitals: [...d.hospitals, { hospitalId, name: name.trim(), sido, orgType, status: 'pending', requestedAt: new Date().toISOString() }],
+      hospitals: [...d.hospitals, { hospitalId, name: name.trim(), sido, orgType, contactEmail: contactEmail.trim(), status: 'pending', requestedAt: new Date().toISOString() }],
       accounts: [...d.accounts, { loginId, password, role: 'hospital', hospitalId }],
     }));
     return { ok: true };
@@ -86,7 +87,7 @@ export function AuthProvider({ children }) {
   // 탈퇴: 계정 삭제, 기관명 삭제(시·도·기관 종류만 남겨 익명 통계 유지)
   const withdrawHospital = useCallback((hospitalId) => {
     setDirectory((d) => ({
-      hospitals: d.hospitals.map((h) => (h.hospitalId === hospitalId ? { hospitalId, sido: h.sido, orgType: h.orgType, name: '탈퇴 기관', status: 'withdrawn', withdrawnAt: new Date().toISOString() } : h)),
+      hospitals: d.hospitals.map((h) => (h.hospitalId === hospitalId ? { hospitalId, sido: h.sido, orgType: h.orgType, name: '탈퇴 기관', contactEmail: undefined, status: 'withdrawn', withdrawnAt: new Date().toISOString() } : h)),
       accounts: d.accounts.filter((a) => a.hospitalId !== hospitalId),
     }));
   }, []);

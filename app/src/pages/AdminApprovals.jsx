@@ -34,13 +34,13 @@ export default function AdminApprovals() {
       )}
       <div className="card table-card">
         <table className="table">
-          <thead><tr><th>기관명</th><th>시·도</th><th>종류</th><th>상태</th><th /></tr></thead>
+          <thead><tr><th>기관명</th><th>시·도</th><th>종류</th><th>고지용 이메일</th><th>상태</th><th /></tr></thead>
           <tbody>
             {sorted.map((h) => {
               const deleted = deletedHospitalIds.includes(h.hospitalId);
               return (
                 <tr key={h.hospitalId}>
-                  <td>{h.name}</td><td>{h.sido}</td><td>{h.orgType}</td>
+                  <td>{h.name}</td><td>{h.sido}</td><td>{h.orgType}</td><td className="small">{h.contactEmail || <span className="muted">샘플</span>}</td>
                   <td><span className={`badge badge-${h.status === 'withdrawn' ? 'suspended' : h.status}`}>{STATUS[h.status]}</span>{deleted && <span className="muted small"> · 입력값 삭제됨</span>}</td>
                   <td className="row-actions">
                     {(h.status === 'pending' || h.status === 'suspended') && <button type="button" className="btn btn-primary btn-small" onClick={() => setHospitalStatus(h.hospitalId, 'approved')}>승인</button>}{' '}
