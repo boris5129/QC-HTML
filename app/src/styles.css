@@ -197,3 +197,19 @@ td.zcell, .legend .zcell { padding-left: 10px; padding-right: 10px; }
 .lj-dot.z-1 { fill: var(--diff-1); }
 .lj-dot.z-2 { fill: var(--diff-2); }
 .lj-dot.z-3 { fill: var(--diff-3); }
+
+/* 6단계: 목표값·lot */
+.upload-row { display: flex; gap: 10px; align-items: center; margin: 12px 0; }
+.file-btn { cursor: pointer; }
+.preview { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+.preview-lot { margin: 12px 0; }
+.preview-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.preview-head select { font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid #cbd5e1; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; max-height: 420px; }
+.table.mini th, .table.mini td { padding: 5px 10px; white-space: nowrap; }
+.table.mini thead th { position: sticky; top: 0; }
+.form.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+.span-3 { grid-column: span 3; }
+.form-error ul { margin: 6px 0 0; padding-left: 18px; }
+td .badge { vertical-align: middle; }
+@media (max-width: 720px) { .form.grid-3 { grid-template-columns: 1fr; } .span-3 { grid-column: span 1; } }

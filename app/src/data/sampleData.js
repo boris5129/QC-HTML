@@ -24,15 +24,23 @@ export function decimalsOf(n) {
 
 const L1 = 'mindray-clinchem-multi-L1-159326013';
 const L2 = 'mindray-clinchem-multi-L2-159426010';
+const LX = 'sample-mindray-clinchem-multi-level-1-159326099';
+
+// 목표값 파일이 없는 가상 lot (임시 기준·미검증 표시 시연용)
+export const SAMPLE_QC_LOTS = [{
+  id: LX, manufacturer: 'Mindray', manufacturerId: 'mindray', product: 'ClinChem Multi Control', level: 'Level 1', levelClass: 'N',
+  lot: '159326099', expiry: '2028-12-31', source: '샘플: 목표값 자료 없이 lot만 등록', targets: {}, groupStatus: {}, sample: true,
+}];
+const LX_USERS = ['I001', 'I002', 'I006', 'I007'];
 
 export const SAMPLE_INSTRUMENTS = [
-  { instrumentId: 'I001', hospitalId: 'H001', manufacturerId: 'mindray', model: 'BS-240', label: '1호기', qcLotIds: [L1, L2] },
-  { instrumentId: 'I002', hospitalId: 'H002', manufacturerId: 'mindray', model: 'BS-240', label: '생화학', qcLotIds: [L1, L2] },
+  { instrumentId: 'I001', hospitalId: 'H001', manufacturerId: 'mindray', model: 'BS-240', label: '1호기', qcLotIds: [L1, L2, LX] },
+  { instrumentId: 'I002', hospitalId: 'H002', manufacturerId: 'mindray', model: 'BS-240', label: '생화학', qcLotIds: [L1, L2, LX] },
   { instrumentId: 'I003', hospitalId: 'H003', manufacturerId: 'mindray', model: 'BS-240', label: '응급실', qcLotIds: [L1, L2] },
   { instrumentId: 'I004', hospitalId: 'H003', manufacturerId: 'mindray', model: 'BS-480', label: '본관', qcLotIds: [L1, L2] },
   { instrumentId: 'I005', hospitalId: 'H004', manufacturerId: 'mindray', model: 'BS-480', label: '1호기', qcLotIds: [L1, L2] },
-  { instrumentId: 'I006', hospitalId: 'H005', manufacturerId: 'mindray', model: 'BS-240', label: '1호기', qcLotIds: [L1, L2] },
-  { instrumentId: 'I007', hospitalId: 'H007', manufacturerId: 'mindray', model: 'BS-240', label: '1호기', qcLotIds: [L1, L2] },
+  { instrumentId: 'I006', hospitalId: 'H005', manufacturerId: 'mindray', model: 'BS-240', label: '1호기', qcLotIds: [L1, L2, LX] },
+  { instrumentId: 'I007', hospitalId: 'H007', manufacturerId: 'mindray', model: 'BS-240', label: '1호기', qcLotIds: [L1, L2, LX] },
   { instrumentId: 'I008', hospitalId: 'H008', manufacturerId: 'mindray', model: 'BS-490', label: '1호기', qcLotIds: [L1, L2] },
   { instrumentId: 'I009', hospitalId: 'H009', manufacturerId: 'mindray', model: 'BS-480', label: '1호기', qcLotIds: [L1, L2] },
   { instrumentId: 'I010', hospitalId: 'H010', manufacturerId: 'mindray', model: 'BS-200', label: '1호기', qcLotIds: [L1, L2] },
@@ -50,7 +58,8 @@ const REAGENT_LOT = { I001: 'R2509A', I002: 'R2509A', I003: 'R2511C', I006: 'R25
 
 export function buildSampleEntries(today = new Date()) {
   const r = rng(20261207);
-  const lots = Object.fromEntries(BUILTIN_QC_LOTS.map((l) => [l.id, l]));
+  const lots = Object.fromEntries([...BUILTIN_QC_LOTS, ...SAMPLE_QC_LOTS].map((l) => [l.id, l]));
+  const refL1 = lots[L1];
   const bias = {}; // 장비별 고정 치우침 (SD 배수)
   const entries = [];
   let n = 0;
@@ -63,9 +72,11 @@ export function buildSampleEntries(today = new Date()) {
       const op = ops[Math.floor(r() * ops.length)];
       for (const lotId of ins.qcLotIds) {
         const lot = lots[lotId];
+        if (lotId === LX && (d > 10 || !LX_USERS.includes(ins.instrumentId))) continue;
         const opened = ((28 - d) % 7) + 1;
         for (const code of MEASURED) {
-          const t = lot.targets[group]?.[code];
+          const ref = lotId === LX ? refL1.targets[group]?.[code] : null;
+          const t = lotId === LX ? (ref && { mean: ref.mean * 1.02, sd: ref.sd }) : lot.targets[group]?.[code];
           if (!t) continue;
           const bk = `${ins.instrumentId}|${code}`;
           if (bias[bk] === undefined) bias[bk] = normal(r) * 0.5;

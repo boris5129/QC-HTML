@@ -4,7 +4,7 @@
  "product": "ClinChem Multi Control",
  "level": "Level 2",
  "levelClass": "H",
- "levelClassNote": "L/N/H 구분은 목표값 수준으로 추정(Level 1≈정상, Level 2≈고값). 확인 필요",
+ "levelClassNote": "운영 규칙: 어느 제조사든 Level 1 = N(Normal). Level 2 = H(High)",
  "lot": "159426010",
  "expiry": "2028-07-31",
  "source": "제조사 Value Sheet (사용자 제공 PDF)",

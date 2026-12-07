@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { useData } from '../data/DataContext.jsx';
-import { ANALYTES, ANALYTE_BY_CODE, LEVEL_CLASSES, MANUFACTURERS, levelClassOf } from '../data/catalog.js';
+import { ANALYTES, ANALYTE_BY_CODE, LEVEL_CLASSES, MANUFACTURERS, levelClassOf, lotStatus } from '../data/catalog.js';
 import { MIN_HOSPITALS, anonymize, decimalsFor, diffVsTarget, fmt, mean, zClass } from '../lib/stats.js';
 
 function DiffCells({ value, target, dec }) {
@@ -18,12 +18,18 @@ function DiffCells({ value, target, dec }) {
 
 export function TargetCell({ target, dec }) {
   if (!target) return <td className="muted small">목표값 없음</td>;
-  return <td className="num">{fmt(target.mean, dec - 1 >= 0 ? dec - 1 : 0)} <span className="muted small">± {fmt(2 * target.sd, dec - 1 >= 0 ? dec - 1 : 0)}</span></td>;
+  const d = Math.max(dec - 1, 0);
+  return (
+    <td className="num">
+      {target.status === 'unverified' && <span className="badge badge-pending" title={target.source === 'aggregate' ? '입력값 집계로 만든 임시 기준' : '운영자 승인 전 목표값'}>미검증</span>}{' '}
+      {fmt(target.mean, d)} <span className="muted small">± {fmt(2 * target.sd, d)}</span>
+    </td>
+  );
 }
 
 export default function Compare() {
   const { hospital, hospitals } = useAuth();
-  const { instruments, entries, qcLots, logEvent } = useData();
+  const { instruments, entries, qcLots, logEvent, targetFor } = useData();
   const myIns = instruments.filter((i) => i.hospitalId === hospital.hospitalId);
   const hospitalOf = (id) => hospitals.find((h) => h.hospitalId === id);
 
@@ -40,7 +46,7 @@ export default function Compare() {
   }, [mfr]);
   useEffect(() => { if (!groups.includes(group)) setGroup(groups[0] || ''); }, [groups]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const lotsForGroup = useMemo(() => qcLots.filter((l) => l.targets?.[group] || entries.some((e) => e.qcLotId === l.id && e.modelGroup === group)), [qcLots, group, entries]);
+  const lotsForGroup = useMemo(() => qcLots.filter((l) => l.targets?.[group] || myIns.some((i) => i.modelGroup === group && i.qcLotIds.includes(l.id)) || entries.some((e) => e.qcLotId === l.id && e.modelGroup === group)), [qcLots, group, entries, myIns.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const levelOptions = LEVEL_CLASSES.filter((c) => lotsForGroup.some((l) => levelClassOf(l) === c.id));
   useEffect(() => { if (!levelOptions.some((c) => c.id === lvClass) && levelOptions[0]) setLvClass(levelOptions[0].id); }, [levelOptions.map((c) => c.id).join()]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -53,7 +59,7 @@ export default function Compare() {
   useEffect(() => { if (!dates.includes(date)) setDate(dates[0] || ''); }, [dates.join()]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const dayEntries = scoped.filter((e) => e.date === date);
-  const target = (c) => lot?.targets?.[group]?.[c] || null;
+  const target = (c) => targetFor(lotId, group, c);
   const tabBase = `${mfr}|${group}|${lotId}|${date}`;
 
   // 이 날짜의 참여 기관 익명 표시명 (탭=날짜마다 새로 부여)
@@ -96,7 +102,7 @@ export default function Compare() {
         <label>QC 종류 · lot
           <select value={lotId} onChange={(e) => setLotId(e.target.value)} disabled={!lots.length}>
             {lots.length === 0 && <option>등록된 lot 없음</option>}
-            {lots.map((l) => <option key={l.id} value={l.id}>{l.product} · {l.level} · {l.lot}{l.status === 'unverified' ? ' (미검증)' : ''}</option>)}
+            {lots.map((l) => <option key={l.id} value={l.id}>{l.product} · {l.level} · {l.lot}{lotStatus(l) === 'unverified' ? ' (미검증)' : ''}</option>)}
           </select>
         </label>
         <label>날짜
@@ -124,7 +130,7 @@ function Summary({ rows, dayEntries, target, myId, onPick, lot }) {
       <div className="legend">
         <span>목표 대비 SD 배수:</span>
         <span className="zcell z-0">&lt; 1</span><span className="zcell z-1">1 – 2</span><span className="zcell z-2">2 – 3</span><span className="zcell z-3">≥ 3</span>
-        {lot.status === 'unverified' && <span className="badge badge-pending">미검증 기준</span>}
+        <span><span className="badge badge-pending">미검증</span> = 운영자 승인 전 목표값 또는 입력값 집계로 만든 임시 기준</span>
       </div>
       <div className="card table-card">
         <table className="table compare-table clickable">
@@ -179,7 +185,7 @@ function Detail({ code, onBack, dayEntries, target, anon, myId, lot, date, group
       <div className="stat-row">
         <div className="stat"><span>참여 기관</span><strong>{n}</strong></div>
         <div className="stat"><span>전체 평균</span><strong className="num">{n >= MIN_HOSPITALS ? fmt(mean(list.map((e) => e.value)), dec) : '–'}</strong>{n < MIN_HOSPITALS && <small>{MIN_HOSPITALS}곳 미만이라 표시하지 않음</small>}</div>
-        <div className="stat"><span>목표값 (±2SD)</span><strong className="num">{target ? `${fmt(target.mean, Math.max(dec - 1, 0))} ± ${fmt(2 * target.sd, Math.max(dec - 1, 0))}` : '없음'}</strong>{lot.status === 'unverified' && <small>미검증 기준</small>}</div>
+        <div className="stat"><span>목표값 (±2SD)</span><strong className="num">{target ? `${fmt(target.mean, Math.max(dec - 1, 0))} ± ${fmt(2 * target.sd, Math.max(dec - 1, 0))}` : '없음'}</strong>{target?.status === 'unverified' && <small className="badge badge-pending">미검증{target.source === 'aggregate' ? ` · 임시 기준 (${target.hospitals}곳 ${target.days}일)` : ''}</small>}</div>
         <div className="stat"><span>우리 병원</span><strong className="num">{mine ? mine.value : '–'}</strong>{mine && <small className={`zcell ${zClass(mineZ)}`}>SD 배수 {fmt(mineZ, 2, true)}</small>}</div>
       </div>
 

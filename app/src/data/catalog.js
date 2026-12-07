@@ -12,9 +12,16 @@ export const MANUFACTURERS = instrumentsFile.manufacturers;
 export const BUILTIN_QC_LOTS = Object.entries(lotFiles).map(([path, lot]) => ({
   id: path.split('/').pop().replace('.json', ''),
   manufacturerId: lot.manufacturer.toLowerCase(),
-  status: 'verified',
   ...lot,
+  builtin: true,
+  groupStatus: Object.fromEntries(Object.keys(lot.targets).map((g) => [g, 'verified'])),
 }));
+
+// lot 전체 상태: 하나라도 미검증 묶음이 있거나 목표값이 없으면 미검증
+export function lotStatus(lot) {
+  const st = Object.values(lot?.groupStatus || {});
+  return st.length && st.every((s) => s === 'verified') ? 'verified' : 'unverified';
+}
 
 export function findModel(manufacturerId, model) {
   const m = MANUFACTURERS.find((x) => x.id === manufacturerId);

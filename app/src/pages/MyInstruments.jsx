@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { useData } from '../data/DataContext.jsx';
-import { MANUFACTURERS, findModel, manufacturerName } from '../data/catalog.js';
+import { MANUFACTURERS, findModel, lotStatus, manufacturerName } from '../data/catalog.js';
 
 function lotLabel(l) {
-  return `${l.product} · ${l.level} · lot ${l.lot}${l.status === 'unverified' ? ' (미검증)' : ''}`;
+  return `${l.product} · ${l.level} · lot ${l.lot}${lotStatus(l) === 'unverified' ? ' (미검증)' : ''}`;
 }
 
 function InstrumentForm({ initial, onSave, onCancel, qcLots }) {

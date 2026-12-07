@@ -8,6 +8,7 @@ import Entry from './pages/Entry.jsx';
 import MyInstruments from './pages/MyInstruments.jsx';
 import Compare from './pages/Compare.jsx';
 import MyStats from './pages/MyStats.jsx';
+import { AdminLots, HospitalLots } from './pages/Lots.jsx';
 import { DataProvider } from './data/DataContext.jsx';
 
 // 해시 라우팅: GitHub Pages와 로컬 파일(file://) 모두에서 새로고침해도 동작
@@ -43,13 +44,17 @@ function Header() {
       {session && (
         <nav className="header-nav">
           {session.role === 'admin' ? (
-            <a href="#/admin">가입 승인</a>
+            <>
+              <a href="#/admin">가입 승인</a>
+              <a href="#/admin/lots">목표값 · lot 관리</a>
+            </>
           ) : (
             <>
               <a href="#/entry">QC 입력</a>
               <a href="#/compare">피어그룹 비교</a>
               <a href="#/stats">기간 평균</a>
               <a href="#/instruments">내 장비 · 입력자</a>
+              <a href="#/lots">QC lot 등록</a>
               <span className="who">{hospital?.name} <small>({hospital?.sido} · {hospital?.orgType})</small></span>
             </>
           )}
@@ -68,8 +73,8 @@ function Router() {
     if (route === '/signup') return <Signup />;
     return <Login />;
   }
-  if (route === '/admin' && session.role === 'admin') return <AdminApprovals />;
-  if (session.role === 'admin') return <AdminApprovals />;
+  if (session.role === 'admin') return route === '/admin/lots' ? <AdminLots /> : <AdminApprovals />;
+  if (route === '/lots') return <HospitalLots />;
   if (route === '/entry') return <Entry />;
   if (route === '/instruments') return <MyInstruments />;
   if (route === '/compare') return <Compare />;

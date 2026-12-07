@@ -8,7 +8,7 @@ export default function AdminApprovals() {
   return (
     <div className="page">
       <h1>가입 승인</h1>
-      <p className="muted">운영자 전용 화면입니다. (목표값·lot 등록은 6단계에서 추가)</p>
+      <p className="muted">운영자 전용 화면입니다. 목표값·lot은 상단 "목표값 · lot 관리"에서 관리합니다.</p>
       <div className="card table-card">
         <table className="table">
           <thead><tr><th>기관명</th><th>시·도</th><th>종류</th><th>상태</th><th /></tr></thead>

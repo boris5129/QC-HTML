@@ -41,7 +41,7 @@ function LJChart({ points, target, dec }) {
 
 export default function MyStats() {
   const { hospital } = useAuth();
-  const { instruments, entries, qcLots } = useData();
+  const { instruments, entries, qcLots, targetFor } = useData();
   const mine = instruments.filter((i) => i.hospitalId === hospital.hospitalId);
   const lotById = Object.fromEntries(qcLots.map((l) => [l.id, l]));
 
@@ -61,7 +61,7 @@ export default function MyStats() {
   const own = useMemo(() => entries.filter((e) => e.hospitalId === hospital.hospitalId && e.instrumentId === instrumentId
     && e.qcLotId === lot?.id && e.date >= range.from && e.date <= range.to), [entries, hospital.hospitalId, instrumentId, lot?.id, range.from, range.to]);
 
-  const target = (c) => lot?.targets?.[ins?.modelGroup]?.[c] || null;
+  const target = (c) => (lot && ins ? targetFor(lot.id, ins.modelGroup, c) : null);
   const rows = ANALYTES.filter((a) => own.some((e) => e.analyteCode === a.code));
   const points = own.filter((e) => e.analyteCode === code).sort((a, b) => a.date.localeCompare(b.date));
   const a = ANALYTE_BY_CODE[code];

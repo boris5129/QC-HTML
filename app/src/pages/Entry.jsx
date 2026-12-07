@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { useData } from '../data/DataContext.jsx';
-import { ANALYTES, levelNo } from '../data/catalog.js';
+import { ANALYTES, levelNo, lotStatus } from '../data/catalog.js';
 import { editableRange, today } from '../data/dates.js';
 
 const TYPO_SD = 5; // 오타 확인 기준: 목표 평균에서 ±5SD 초과
@@ -15,7 +15,7 @@ function fmtRange(t) {
 
 export default function Entry() {
   const { hospital } = useAuth();
-  const { instruments, operators, entries, qcLots, saveEntries } = useData();
+  const { instruments, operators, entries, qcLots, saveEntries, targetFor } = useData();
   const mine = instruments.filter((i) => i.hospitalId === hospital.hospitalId);
   const myOps = operators.filter((o) => o.hospitalId === hospital.hospitalId);
   const range = editableRange();
@@ -77,8 +77,10 @@ export default function Entry() {
     setValues(v); setReagent(r); setOpened(o); setWarn(null); setSaved(''); setError('');
   }, [existing, lastReagent]);
 
-  const target = (lv, code) => lotById[lotSel[lv]]?.targets?.[ins?.modelGroup]?.[code] || null;
-  const rows = ANALYTES.filter((a) => levels.some((lv) => target(lv, a.code)) || levels.every((lv) => !lotById[lotSel[lv]]?.targets?.[ins?.modelGroup]));
+  const target = (lv, code) => (ins ? targetFor(lotSel[lv], ins.modelGroup, code) : null);
+  // 목표값 파일이 있는 lot이면 그 항목만, 목표값 파일이 없는 lot이면 전체 항목
+  const hasFile = levels.some((lv) => lotById[lotSel[lv]]?.targets?.[ins?.modelGroup]);
+  const rows = hasFile ? ANALYTES.filter((a) => levels.some((lv) => target(lv, a.code))) : ANALYTES;
   const editCount = Object.keys(existing).length;
 
   function collect() {
@@ -150,7 +152,7 @@ export default function Entry() {
           <div key={lv} className="lv-box">
             <label>Level {lv} QC lot
               <select value={lotSel[lv] || ''} onChange={(e) => setLotSel({ ...lotSel, [lv]: e.target.value })}>
-                {insLots.filter((l) => levelNo(l.level) === lv).map((l) => <option key={l.id} value={l.id}>{l.lot}{l.status === 'unverified' ? ' (미검증)' : ''}</option>)}
+                {insLots.filter((l) => levelNo(l.level) === lv).map((l) => <option key={l.id} value={l.id}>{l.lot}{lotStatus(l) === 'unverified' ? ' (미검증)' : ''}</option>)}
               </select>
             </label>
             <label>개봉 후 경과일 <small className="muted">(선택)</small>
@@ -183,7 +185,7 @@ export default function Entry() {
                       const t = target(lv, a.code);
                       const k = `${lv}|${a.code}`;
                       return [
-                        <td key={`${k}t`} className="num small muted">{t ? fmtRange(t) : '목표값 없음'}</td>,
+                        <td key={`${k}t`} className="num small muted">{t ? <>{t.status === 'unverified' && <span className="badge badge-pending">미검증</span>} {fmtRange(t)}</> : '목표값 없음'}</td>,
                         <td key={`${k}v`}><input className={`cell-input num${existing[k] ? ' edited' : ''}`} inputMode="decimal" value={values[k] || ''} onChange={(e) => setValues({ ...values, [k]: e.target.value })} /></td>,
                       ];
                     })}
