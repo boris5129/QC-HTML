@@ -30,11 +30,11 @@ export function buildBackupSheets({ hospital, instruments, operators, entries, c
     [b('입력자'), c(`${ops.length}명`)],
     [b('체크리스트'), c(`${checks.length}건`)],
   ];
-  const entryHead = ['측정일', '장비', '장비 제조사', '장비 모델', '비교 묶음', 'QC 물질', '레벨', 'QC lot', '항목코드', '항목명', '단위', '측정값', '시약 lot', '개봉 후 경과일', '입력자', '입력 시각', '수정 시각'];
+  const entryHead = ['측정일', '장비', '장비 제조사', '장비 모델', '비교 묶음', 'QC 물질', '레벨', 'QC lot', '항목코드', '항목명', '단위', '측정값', '시약 lot', 'Calibrator lot', '개봉 후 경과일', '입력자', '입력 시각', '수정 시각'];
   const entrySheet = [entryHead.map(b), ...own.map((e) => {
     const a = ANALYTE_BY_CODE[e.analyteCode];
     return [c(e.date), c(insById[e.instrumentId]?.label || e.instrumentId), c(manufacturerName(e.manufacturerId)), c(insById[e.instrumentId]?.model || ''), c(e.modelGroup),
-      c(e.qcProduct), c(e.qcLevel), c(e.qcLot), c(e.analyteCode), c(a?.nameKo || ''), c(e.unit), c(e.value), c(e.reagentLot), c(e.openedDays ?? null),
+      c(e.qcProduct), c(e.qcLevel), c(e.qcLot), c(e.analyteCode), c(a?.nameKo || ''), c(e.unit), c(e.value), c(e.reagentLot), c(e.calLot), c(e.openedDays ?? null),
       c(opById[e.operatorId]?.name || ''), c(e.createdAt || ''), c(e.updatedAt || '')];
   })];
   const insSheet = [['장비 ID', '이름', '제조사', '모델', '비교 묶음', '사용 QC lot'].map(b), ...ins.map((i) => [c(i.instrumentId), c(i.label), c(manufacturerName(i.manufacturerId)), c(i.model), c(i.modelGroup),

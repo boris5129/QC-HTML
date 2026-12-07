@@ -77,7 +77,7 @@ export default function Report() {
       ['QC 물질', (s) => s.lot.product], ['레벨', (s) => s.lot.level], ['lot', (s) => s.lot.lot], ['항목', (s) => s.a.label], ['단위', (s) => s.a.unit],
       ['날짜', (s, r) => r.e.date], ['우리 값', (s, r) => r.e.value], ['목표 평균', (s) => s.t?.mean ?? null], ['목표 SD', (s) => s.t?.sd ?? null],
       ['차이', (s, r) => (r.d ? +r.d.diff.toFixed(s.dec) : null)], ['%차이', (s, r) => (r.d ? +r.d.pct.toFixed(1) : null)], ['SD 배수', (s, r) => (r.d?.z != null ? +r.d.z.toFixed(2) : null)],
-      ...(inc.reagent ? [['시약 lot', (s, r) => r.e.reagentLot || ''], ['개봉 후 경과일', (s, r) => r.e.openedDays ?? null]] : []),
+      ...(inc.reagent ? [['시약 lot', (s, r) => r.e.reagentLot || ''], ['Calibrator lot', (s, r) => r.e.calLot || ''], ['개봉 후 경과일', (s, r) => r.e.openedDays ?? null]] : []),
       ...(inc.peer ? [['피어그룹 평균', (s, r) => (r.peerAvg != null ? +r.peerAvg.toFixed(s.dec) : null)], ['피어그룹 기관 수', (s, r) => r.peerN]] : []),
       ['목표 상태', (s) => (s.t ? (s.t.status === 'verified' ? '정식' : '미검증') : '없음')],
       ...(inc.check ? [['체크리스트', (s, r) => r.check || '']] : []),
@@ -98,7 +98,7 @@ export default function Report() {
   return (
     <div className="page">
       <div className="no-print">
-        <h1>보고서 내보내기</h1>
+        <div className="section-head"><h1>보고서 내보내기</h1><a className="btn btn-ghost btn-small" href="#/monthly">월간 QC 요약표 →</a></div>
         <p className="muted">차이가 계속될 때 업체에 전달할 수 있는 형식으로 내보냅니다. 우리 병원 값, 목표값, 그날 피어그룹 평균(3곳 이상)만 들어가고 다른 병원의 개별 값은 들어가지 않습니다.</p>
         <div className="card picker">
           <label>장비
@@ -144,7 +144,7 @@ export default function Report() {
             </div>
           )}
           <div className="pick-row"><strong>포함할 내용</strong>
-            {[['chart', '그래프(LJ 차트)'], ['peer', '피어그룹 평균'], ['reagent', '시약 lot·개봉일'], ['check', '체크리스트']].map(([k, label]) => (
+            {[['chart', '그래프(LJ 차트)'], ['peer', '피어그룹 평균'], ['reagent', '시약·Calibrator lot, 개봉일'], ['check', '체크리스트']].map(([k, label]) => (
               <label key={k} className="check-inline"><input type="checkbox" checked={inc[k]} onChange={() => setInc((v) => ({ ...v, [k]: !v[k] }))} /> {label}</label>
             ))}
           </div>
@@ -166,7 +166,7 @@ export default function Report() {
             <p className="small muted">목표값: {s.t ? `${s.t.mean} ± ${fmt(2 * s.t.sd, Math.max(s.dec - 1, 0))} (±2SD) · ${s.t.status === 'verified' ? '정식' : '미검증'}` : '없음'} · ±{CHECKLIST_SD}SD 넘은 날 {s.flagged}일</p>
             {inc.chart && <LJChart points={s.data.map((r) => r.e)} target={s.t} dec={s.dec} />}
             <table className="table report-table">
-              <thead><tr><th>날짜</th><th className="num">우리 값</th><th className="num">차이</th><th className="num">%차이</th><th className="num">SD 배수</th>{inc.reagent && <><th>시약 lot</th><th className="num">개봉 후</th></>}{inc.peer && <th className="num">피어그룹 평균</th>}{inc.check && <th>체크리스트</th>}</tr></thead>
+              <thead><tr><th>날짜</th><th className="num">우리 값</th><th className="num">차이</th><th className="num">%차이</th><th className="num">SD 배수</th>{inc.reagent && <><th>시약 lot</th><th>Calibrator lot</th><th className="num">개봉 후</th></>}{inc.peer && <th className="num">피어그룹 평균</th>}{inc.check && <th>체크리스트</th>}</tr></thead>
               <tbody>
                 {s.data.map((r) => (
                   <tr key={r.e.date}>
@@ -175,7 +175,7 @@ export default function Report() {
                     <td className="num">{r.d ? fmt(r.d.diff, s.dec, true) : '–'}</td>
                     <td className="num">{r.d ? `${fmt(r.d.pct, 1, true)}%` : '–'}</td>
                     <td className="num">{r.d ? fmt(r.d.z, 2, true) : '–'}</td>
-                    {inc.reagent && <><td className="small">{r.e.reagentLot || '–'}</td><td className="num">{r.e.openedDays ?? '–'}</td></>}
+                    {inc.reagent && <><td className="small">{r.e.reagentLot || '–'}</td><td className="small">{r.e.calLot || '–'}</td><td className="num">{r.e.openedDays ?? '–'}</td></>}
                     {inc.peer && <td className="num">{r.peerAvg != null ? `${fmt(r.peerAvg, s.dec)} (${r.peerN}곳)` : `– (${r.peerN}곳)`}</td>}
                     {inc.check && <td className="small">{r.check || ''}</td>}
                   </tr>

@@ -29,6 +29,7 @@ export default function Entry() {
   const [opened, setOpened] = useState({}); // level번호 -> 개봉 후 경과일
   const [values, setValues] = useState({}); // `${lv}|${code}` -> 문자열
   const [reagent, setReagent] = useState({}); // code -> 시약 lot
+  const [cal, setCal] = useState({}); // code -> Calibrator(보정물질) lot
   const [warn, setWarn] = useState(null);
   const [saved, setSaved] = useState('');
   const [error, setError] = useState('');
@@ -67,16 +68,24 @@ export default function Entry() {
     for (const e of list) out[e.analyteCode] = e.reagentLot;
     return out;
   }, [entries, ins]);
+  const lastCal = useMemo(() => {
+    const out = {};
+    if (!ins) return out;
+    const list = entries.filter((e) => e.instrumentId === ins.instrumentId && e.calLot).sort((a, b) => a.date.localeCompare(b.date));
+    for (const e of list) out[e.analyteCode] = e.calLot;
+    return out;
+  }, [entries, ins]);
 
   useEffect(() => {
-    const v = {}; const r = { ...lastReagent }; const o = {};
+    const v = {}; const r = { ...lastReagent }; const c = { ...lastCal }; const o = {};
     for (const [k, e] of Object.entries(existing)) {
       v[k] = String(e.value);
       if (e.reagentLot) r[e.analyteCode] = e.reagentLot;
+      if (e.calLot) c[e.analyteCode] = e.calLot;
       if (e.openedDays) o[k.split('|')[0]] = String(e.openedDays);
     }
-    setValues(v); setReagent(r); setOpened(o);
-  }, [existing, lastReagent]);
+    setValues(v); setReagent(r); setCal(c); setOpened(o);
+  }, [existing, lastReagent, lastCal]);
 
   // 장비·날짜·lot을 바꿀 때만 안내 문구 초기화 (저장 직후 성공 문구는 유지)
   useEffect(() => { setWarn(null); setSaved(''); setError(''); }, [instrumentId, date, JSON.stringify(lotSel)]);
@@ -118,7 +127,7 @@ export default function Entry() {
         list.push({
           date, hospitalId: hospital.hospitalId, instrumentId: ins.instrumentId, manufacturerId: ins.manufacturerId, modelGroup: ins.modelGroup,
           qcProduct: lot.product, qcLevel: lot.level, qcLot: lot.lot, qcLotId: lot.id,
-          openedDays: opened[lv] ? Number(opened[lv]) : null, reagentLot: (reagent[a.code] || '').trim(),
+          openedDays: opened[lv] ? Number(opened[lv]) : null, reagentLot: (reagent[a.code] || '').trim(), calLot: (cal[a.code] || '').trim(),
           analyteCode: a.code, value, unit: a.unit, operatorId,
         });
       }
@@ -193,7 +202,7 @@ export default function Entry() {
             <table className="table entry-table">
               <thead>
                 <tr>
-                  <th>항목</th><th>단위</th><th>시약 lot <small>(선택)</small></th>
+                  <th>항목</th><th>단위</th><th>시약 lot <small>(선택)</small></th><th>Calibrator lot <small>(선택)</small></th>
                   {levels.map((lv) => <th key={lv} colSpan={2} className="lv-head">Level {lv}<br /><small>목표 범위(±2SD) · 측정값</small></th>)}
                 </tr>
               </thead>
@@ -203,6 +212,7 @@ export default function Entry() {
                     <td><strong>{a.label}</strong><div className="muted small">{a.nameKo}</div></td>
                     <td className="small">{a.unit}</td>
                     <td><input className="cell-input" value={reagent[a.code] || ''} onChange={(e) => setReagent({ ...reagent, [a.code]: e.target.value })} placeholder="예: R2509A" maxLength={30} /></td>
+                    <td><input className="cell-input" value={cal[a.code] || ''} onChange={(e) => setCal({ ...cal, [a.code]: e.target.value })} placeholder="예: C2510" maxLength={30} aria-label={`${a.label} Calibrator lot`} /></td>
                     {levels.map((lv, lvIdx) => {
                       const t = target(lv, a.code);
                       const k = `${lv}|${a.code}`;

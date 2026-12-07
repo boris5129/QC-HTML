@@ -9,6 +9,7 @@ export const CHECKLIST_SD = 2; // 우리 병원 값이 ±2SD를 넘으면 체크
 export const CHECK_ITEMS = [
   { id: 'reagentLot', label: '시약 lot 확인', input: 'text', placeholder: '확인한 시약 lot, 최근 변경 여부' },
   { id: 'calibration', label: '장비 보정(캘리브레이션) 날짜', input: 'date' },
+  { id: 'calLot', label: 'Calibrator lot 확인', input: 'text', placeholder: '선택 · 확인한 보정물질 lot, 최근 변경 여부', optional: true },
   { id: 'qcOpened', label: 'QC 물질 개봉 후 경과일', input: 'number', placeholder: '일' },
   { id: 'maintenance', label: '최근 점검 기록', input: 'text', placeholder: '예: 12/01 램프 교체, 세척' },
   { id: 'qcStorage', label: 'QC 물질 보관·용해 상태', input: 'text', placeholder: '선택 · 예: 냉장 보관, 용해 후 4시간', optional: true },
@@ -35,7 +36,7 @@ export default function Checklist({ entry, dayEntries }) {
   const z = diffVsTarget(entry.value, t)?.z;
 
   useEffect(() => {
-    setItems(saved?.items || { qcOpened: entry.openedDays ? { value: String(entry.openedDays) } : undefined, reagentLot: entry.reagentLot ? { value: entry.reagentLot } : undefined });
+    setItems(saved?.items || { qcOpened: entry.openedDays ? { value: String(entry.openedDays) } : undefined, reagentLot: entry.reagentLot ? { value: entry.reagentLot } : undefined, calLot: entry.calLot ? { value: entry.calLot } : undefined });
     setMemo(saved?.memo || ''); setOk('');
     logEvent('checklist_opened', { key, z });
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps

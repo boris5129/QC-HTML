@@ -100,10 +100,11 @@ export async function readTable(file) {
 // ---------- 열 역할 ----------
 export const ROLES = [
   ['', '사용 안 함'], ['analyte', '항목명'], ['value', '결과값 (레벨 열 따로)'], ['v1', '결과값 Level 1'], ['v2', '결과값 Level 2'], ['v3', '결과값 Level 3'],
-  ['level', '레벨'], ['lot', 'QC lot'], ['date', '측정일'], ['reagent', '시약 lot'],
+  ['level', '레벨'], ['lot', 'QC lot'], ['date', '측정일'], ['reagent', '시약 lot'], ['cal', 'Calibrator lot'],
 ];
 const HEAD_RULES = [
   ['date', /^(date|날짜|일자|측정일|검사일|일시|datetime|time|측정일시|testdate|rundate|분석일)/],
+  ['cal', /(calib|calibrator|보정물질|캘리브|^cal(lot)?$)/],
   ['reagent', /(시약|reagent)/],
   ['lot', /(lot|로트|qclot|controllot)/],
   ['level', /^(level|lv|레벨|controllevel|qclevel|ctrllevel|control|컨트롤|qc명|qcname|qc)$/],
@@ -149,13 +150,13 @@ export function saveMapping(instrumentId, mapping) {
 export function extractRows(table, headerRow, roles) {
   const out = [];
   const idx = (r) => roles.indexOf(r);
-  const iA = idx('analyte'); const iV = idx('value'); const iL = idx('level'); const iLot = idx('lot'); const iD = idx('date'); const iR = idx('reagent');
+  const iA = idx('analyte'); const iV = idx('value'); const iL = idx('level'); const iLot = idx('lot'); const iD = idx('date'); const iR = idx('reagent'); const iC = idx('cal');
   const valueCols = [['1', idx('v1')], ['2', idx('v2')], ['3', idx('v3')]].filter(([, i]) => i >= 0);
   for (let r = headerRow + 1; r < table.length; r++) {
     const row = table[r];
     const name = iA >= 0 ? String(row[iA] ?? '').trim() : '';
     if (!name) continue;
-    const base = { rowNo: r + 1, name, date: iD >= 0 ? parseDate(row[iD]) : '', lotText: iLot >= 0 ? String(row[iLot] ?? '').trim() : '', levelText: iL >= 0 ? String(row[iL] ?? '').trim() : '', reagent: iR >= 0 ? String(row[iR] ?? '').trim() : '' };
+    const base = { rowNo: r + 1, name, date: iD >= 0 ? parseDate(row[iD]) : '', lotText: iLot >= 0 ? String(row[iLot] ?? '').trim() : '', levelText: iL >= 0 ? String(row[iL] ?? '').trim() : '', reagent: iR >= 0 ? String(row[iR] ?? '').trim() : '', cal: iC >= 0 ? String(row[iC] ?? '').trim() : '' };
     if (iV >= 0) out.push({ ...base, raw: row[iV], level: '' });
     for (const [lv, i] of valueCols) if (String(row[i] ?? '').trim() !== '') out.push({ ...base, raw: row[i], level: lv });
   }
@@ -179,6 +180,7 @@ export function readTemplate(table) {
     if (s.startsWith('측정일')) return 'date';
     if (s === '항목코드') return 'analyte';
     if (s.startsWith('시약')) return 'reagent';
+    if (s.startsWith('Calibrator')) return 'cal';
     const m = s.match(/^Level (\d)/);
     return m ? `v${m[1]}` : '';
   });
@@ -194,10 +196,10 @@ export async function downloadEntryTemplate({ ins, lotsByLevel, rows, date }) {
     [b('장비'), s(`${ins.label} · ${ins.model}`), b('장비ID'), s(ins.instrumentId)],
     levels.flatMap((lv) => [b(`Level ${lv} lot`), s(lotsByLevel[lv].lot)]),
     [],
-    [b('측정일 (YYYY-MM-DD)'), b('항목코드'), b('항목명'), b('단위'), b('시약 lot (선택)'), ...levels.map((lv) => b(`Level ${lv} 측정값`))],
-    ...rows.map((a) => [s(date), s(a.code), s(a.nameKo), s(a.unit), null, ...levels.map(() => null)]),
+    [b('측정일 (YYYY-MM-DD)'), b('항목코드'), b('항목명'), b('단위'), b('시약 lot (선택)'), b('Calibrator lot (선택)'), ...levels.map((lv) => b(`Level ${lv} 측정값`))],
+    ...rows.map((a) => [s(date), s(a.code), s(a.nameKo), s(a.unit), null, null, ...levels.map(() => null)]),
   ];
-  await writeXlsxFile(sheet, { fileName: `나란히_QC입력양식_${ins.label}_${date}.xlsx`, sheet: 'QC결과', columns: [{ width: 20 }, { width: 14 }, { width: 22 }, { width: 10 }, { width: 16 }, ...levels.map(() => ({ width: 16 }))] });
+  await writeXlsxFile(sheet, { fileName: `나란히_QC입력양식_${ins.label}_${date}.xlsx`, sheet: 'QC결과', columns: [{ width: 20 }, { width: 14 }, { width: 22 }, { width: 10 }, { width: 16 }, { width: 18 }, ...levels.map(() => ({ width: 16 }))] });
 }
 
 export { ANALYTE_BY_CODE };

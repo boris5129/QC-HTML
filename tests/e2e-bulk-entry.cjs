@@ -93,7 +93,8 @@ hr=[r for r in range(1,ws.max_row+1) if str(ws.cell(r,1).value or '').startswith
 n=0
 for r in range(hr+1, ws.max_row+1):
     if ws.cell(r,2).value in ('GLU-G','ALT','TG'):
-        ws.cell(r,6).value=100+n; ws.cell(r,7).value=200+n; n+=1
+        cols=[c for c in range(1,ws.max_column+1) if str(ws.cell(hr,c).value or '').startswith('Level')]
+        ws.cell(r,cols[0]).value=100+n; ws.cell(r,cols[1]).value=200+n; n+=1
 wb.save(sys.argv[2])`, tpl, filled]);
   await p.setInputFiles('.bulk input[type=file]', filled); await p.waitForTimeout(300);
   check('입력 양식은 바로 미리보기', (await status()).includes('입력 양식을 읽었습니다') && await p.locator('.map-table').count() === 0);

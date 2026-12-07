@@ -118,7 +118,7 @@ export default function BulkImport({ ins, levels, lotSel, insLots, rows, date, r
       const a = ANALYTE_BY_CODE[it.code];
       const e = {
         date: it.date, hospitalId: hospital.hospitalId, instrumentId: ins.instrumentId, manufacturerId: ins.manufacturerId, modelGroup: ins.modelGroup,
-        qcProduct: it.lot.product, qcLevel: it.lot.level, qcLot: it.lot.lot, qcLotId: it.lot.id, openedDays: null, reagentLot: it.reagent || '',
+        qcProduct: it.lot.product, qcLevel: it.lot.level, qcLot: it.lot.lot, qcLotId: it.lot.id, openedDays: null, reagentLot: it.reagent || '', calLot: it.cal || '',
         analyteCode: it.code, value: it.value, unit: a.unit, operatorId,
       };
       it.edit = existingKeys.has(entryKey(e));

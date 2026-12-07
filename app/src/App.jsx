@@ -18,6 +18,7 @@ import { BoardProvider, useBoardBadge } from './data/BoardContext.jsx';
 import { AdminBoard, HospitalBoard } from './pages/Board.jsx';
 import Help from './pages/Help.jsx';
 import Backup from './pages/Backup.jsx';
+import MonthlySummary from './pages/MonthlySummary.jsx';
 
 // 해시 라우팅: GitHub Pages와 로컬 파일(file://) 모두에서 새로고침해도 동작
 function useHashRoute() {
@@ -99,6 +100,7 @@ function Router() {
   }
   if (route === '/board') return <HospitalBoard />;
   if (route === '/backup') return <Backup />;
+  if (route === '/monthly') return <MonthlySummary />;
   if (route === '/lotchange') return <LotChange />;
   if (route === '/lots') return <HospitalLots />;
   if (route === '/report') return <Report />;
